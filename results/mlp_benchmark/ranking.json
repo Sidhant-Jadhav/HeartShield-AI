@@ -1,0 +1,60 @@
+{
+  "selection": "Highest mean validation accuracy across the ten federated conditions, weighted equally",
+  "winner": "logistic",
+  "ranking": [
+    {
+      "algorithm": "logistic",
+      "mean_validation_accuracy": 0.7067230485078253,
+      "mean_test_accuracy": 0.7018949721756457,
+      "mean_private_test_accuracy": 0.6966841632038103
+    },
+    {
+      "algorithm": "mlp",
+      "mean_validation_accuracy": 0.706400311072227,
+      "mean_test_accuracy": 0.7022541372020121,
+      "mean_private_test_accuracy": 0.6967667857403221
+    },
+    {
+      "algorithm": "boosting",
+      "mean_validation_accuracy": 0.7050335374744823,
+      "mean_test_accuracy": 0.7010240334378266,
+      "mean_private_test_accuracy": 0.6935651624504873
+    },
+    {
+      "algorithm": "forest",
+      "mean_validation_accuracy": 0.6986973850490911,
+      "mean_test_accuracy": 0.6932293261403124,
+      "mean_private_test_accuracy": 0.6876199849335375
+    }
+  ],
+  "selected_mlp": {
+    "width": 8,
+    "learning_rate": 0.6
+  },
+  "rows": {
+    "train": 48006,
+    "validation": 6858,
+    "test": 13717
+  },
+  "data_sha256": "bdeea79d8f231af1df97bddef9564f3d11f86f1932901d04cbedd7d346138c60",
+  "partition_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "privacy": {
+    "epsilon": [
+      null,
+      0.05,
+      0.25,
+      1,
+      4
+    ],
+    "delta": 1e-06
+  },
+  "noise_repeats_per_private_fit": 3,
+  "shap_profile_count": 512,
+  "shap_forward_reverse_pairs": 32
+}

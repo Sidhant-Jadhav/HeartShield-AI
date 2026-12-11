@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HeartSheild AI | Prediction Overview</title>
+  <style><!-- INLINE_CSS --></style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">♥</span> HeartSheild AI</a>
+      <nav aria-label="Dashboard">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#models">Compare Models</a>
+        <a href="#compare-graph" data-graph-link hidden>Compare graph</a>
+        <a href="#about">About the study</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="overview">
+      <header class="hero">
+        <h1>Cardiovascular prediction</h1>
+        <p>Enter a fictional profile to see what three models predict and why.</p>
+      </header>
+      <form id="predict-form" class="card" autocomplete="off">
+        <div class="card-heading">
+          <div><h2>Profile details</h2><p>Fill in the fields or start with an example.</p></div>
+          <div class="examples">
+            <button type="button" data-example="lower">Load example A</button>
+            <button type="button" data-example="higher">Load example B</button>
+            <button type="button" data-example="borderline">Load borderline example</button>
+          </div>
+        </div>
+        <div class="fields">
+          <fieldset><legend>About the person</legend><div id="profile-fields" class="field-grid"></div></fieldset>
+          <fieldset><legend>Health measurements</legend><div id="measurement-fields" class="field-grid"></div></fieldset>
+          <fieldset><legend>Daily habits</legend><div id="habit-fields" class="field-grid"></div></fieldset>
+        </div>
+        <p id="prediction-error" class="error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="primary" type="submit">Show prediction <span aria-hidden="true">↓</span></button>
+          <button class="reset" type="reset">Clear fields</button>
+        </div>
+      </form>
+      <section class="card result" id="result" aria-labelledby="result-heading">
+        <h2 id="result-heading" tabindex="-1">Prediction results</h2>
+        <p id="result-hint">The three predictions and their explanations will appear here.</p>
+        <div id="prediction-content" hidden>
+          <p class="prediction-note">Each result shows which group of study records the profile most closely matches. The two federated models shown here use no added privacy.</p>
+          <div id="baseline-predictions" class="prediction-grid"></div>
+          <div class="prediction-actions">
+            <button class="primary" id="compare-button" type="button">Compare predictions <span aria-hidden="true">→</span></button>
+            <button id="profile-graph-button" type="button" hidden>Compare graph</button>
+          </div>
+          <section id="prediction-details" aria-labelledby="explanation-heading">
+            <div class="result-reason">
+              <h3 id="explanation-heading" tabindex="-1">Why this prediction?</h3>
+              <p id="result-model" class="result-model"></p>
+              <p id="reason" class="reason"></p>
+            </div>
+            <section class="shap-panel" aria-labelledby="local-title">
+              <h3 id="local-title">SHAP explanation for this profile</h3>
+              <p id="local-chart-note">The centre line is the model’s starting point. A longer bar shows a larger effect on this prediction.</p>
+              <figure class="shap-figure" aria-labelledby="local-title" aria-describedby="local-chart-note">
+                <figcaption class="plot-heading local-heading">
+                  <span class="plot-feature">Profile input</span>
+                  <span class="plot-axis"><span class="axis-negative">← Without disease</span><span class="axis-positive">With disease →</span></span>
+                  <span class="plot-reading">Direction</span>
+                </figcaption>
+                <ul id="local-shap" class="shap-bars" role="list"></ul>
+              </figure>
+              <details class="disclosure">
+                <summary>Show exact SHAP contributions</summary>
+                <p>These values show changes on the model’s log-odds scale. A positive value moves the prediction toward records with disease.</p>
+                <div class="table-wrap"><table id="shap-values"></table></div>
+              </details>
+            </section>
+          </section>
+        </div>
+        <p class="note">This educational demo estimates a label from the study dataset. A medical diagnosis requires a healthcare professional.</p>
+      </section>
+    </section>
+    <section id="models" hidden>
+      <header class="hero">
+        <h1>Compare Models</h1>
+        <p>IID clients have similar mixes of patients. Non-IID clients have different mixes.</p>
+      </header>
+      <div id="study-charts" class="study-charts">
+        <section class="card" aria-labelledby="performance-heading">
+          <h2 id="performance-heading" tabindex="-1">Test performance by privacy setting</h2>
+          <div class="chart-field">
+            <label for="performance-metric">Performance metric</label>
+            <select id="performance-metric"></select>
+          </div>
+          <p id="performance-description" class="chart-description"></p>
+          <figure id="performance-chart" class="study-chart" aria-labelledby="performance-heading" aria-describedby="performance-description"></figure>
+          <p id="performance-summary" class="chart-summary"></p>
+        </section>
+        <section class="card" aria-labelledby="stability-heading">
+          <h2 id="stability-heading">SHAP stability by privacy setting</h2>
+          <div class="chart-controls">
+            <div>
+              <label for="agreement-kind">What to compare</label>
+              <select id="agreement-kind" aria-label="Explanation comparison">
+                <option value="Repeat runs">Repeated fits of the same model</option>
+                <option value="Privacy vs no DP">Privacy setting vs no added privacy</option>
+                <option value="IID vs Non-IID">IID vs Non-IID</option>
+              </select>
+            </div>
+            <div>
+              <label for="stability-metric">SHAP measure</label>
+              <select id="stability-metric">
+                <option value="local_top3">Top inputs per profile</option>
+                <option value="top3">Top inputs across the test set</option>
+              </select>
+            </div>
+          </div>
+          <p id="stability-description" class="chart-description"></p>
+          <figure id="stability-chart" class="study-chart" aria-labelledby="stability-heading" aria-describedby="stability-description"></figure>
+          <p id="stability-summary" class="chart-summary"></p>
+          <details class="disclosure">
+            <summary>View SHAP stability table</summary>
+            <div class="table-wrap" tabindex="0" aria-label="Scrollable explanation stability results"><table id="agreement-table"></table></div>
+            <p>Full ranking agreement compares the order of all inputs. Higher values indicate more agreement.</p>
+          </details>
+        </section>
+      </div>
+      <section class="card" id="compare-predictions" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading" tabindex="-1">Compare predictions for your profile</h2>
+        <p id="comparison-instructions" class="prediction-note">Choose at least two models. Include a privacy setting to see whether it changes the predicted label for this profile.</p>
+        <div id="comparison-selectors" class="prediction-grid" role="group" aria-labelledby="comparison-instructions"></div>
+        <p id="comparison-status" class="prediction-note" role="status"></p>
+        <a id="comparison-start" class="text-link" href="#overview">Go to Overview</a>
+        <div id="comparison-results" class="table-wrap comparison-results" hidden><table id="comparison-table" aria-labelledby="comparison-heading"></table></div>
+        <a class="text-link study-charts-link" href="#study-charts">See study graphs ↑</a>
+        <a class="text-link" href="#compare-graph" data-graph-link hidden>Compare graph →</a>
+      </section>
+      <section class="card">
+        <div class="card-heading">
+          <div><h2>Test performance by model</h2><p>Federated results are averages across repeated fits. The centralized baseline is a single fit.</p></div>
+          <label for="model-family">Model family
+            <select id="model-family">
+              <option value="all">All model families</option>
+              <option value="central">Centralized baseline</option>
+              <option value="iid">Federated · IID-like</option>
+              <option value="noniid">Federated · Non-IID</option>
+            </select>
+          </label>
+        </div>
+        <p class="note">Privacy labels describe the relative settings in this study.</p>
+        <div class="table-wrap" tabindex="0" aria-label="Scrollable model comparison results"><table id="test-table"></table></div>
+        <details class="disclosure">
+          <summary>What the test metrics mean</summary>
+          <p><b>ROC-AUC</b> measures how well a model ranks records with the disease label above records without it. <b>Accuracy</b> is the share of correct predictions. <b>Precision</b> is the share of positive predictions that were correct. <b>Recall</b> is the share of positive records the model found. <b>F1</b> balances precision and recall. <b>Brier</b> measures probability error, where lower is better.</p>
+        </details>
+      </section>
+      <section class="card">
+        <div class="card-heading">
+          <div><h2 id="global-title">SHAP across the test dataset</h2><p id="global-chart-note">Longer bars show greater average influence across test profiles. The scale stays the same when you switch models.</p></div>
+          <label for="global-model">Model <select id="global-model"></select></label>
+        </div>
+        <figure class="shap-figure" aria-labelledby="global-title" aria-describedby="global-chart-note">
+          <figcaption class="plot-heading global-heading"><span class="plot-feature">Profile input</span><span class="plot-reading">Average influence →</span></figcaption>
+          <ul id="global-shap" class="shap-bars global-shap" role="list"></ul>
+        </figure>
+        <details class="disclosure">
+          <summary>Show average SHAP values</summary>
+          <p>Mean absolute SHAP measures the size of each effect across profiles, regardless of direction.</p>
+          <div class="table-wrap shap-data"><table id="global-values"></table></div>
+        </details>
+      </section>
+    </section>
+    <section id="graph" hidden>
+      <header class="hero">
+        <h1 id="graph-heading" tabindex="-1">Compare prediction graphs</h1>
+        <p>Choose models to see how their predictions line up on the same held-out records.</p>
+      </header>
+      <form id="graph-form" class="card" aria-labelledby="graph-options-heading">
+        <h2 id="graph-options-heading">Choose models for the graph</h2>
+        <fieldset class="graph-choices">
+          <legend>Models to include</legend>
+          <div id="graph-models"></div>
+        </fieldset>
+        <div class="form-actions graph-actions">
+          <button class="primary" type="submit">Generate graph</button>
+          <p id="graph-status" class="prediction-note" role="status"></p>
+        </div>
+      </form>
+      <section class="card" id="graph-output" aria-labelledby="graph-result-heading" hidden>
+        <h2 id="graph-result-heading" tabindex="-1">Predicted chance by profile</h2>
+        <p id="graph-explanation" class="prediction-note">Each point shows a model’s predicted chance of recorded cardiovascular disease. All lines use the same held-out profiles, ordered by the centralized score.</p>
+        <div class="prediction-line-chart">
+          <canvas id="profile-chart" role="img" aria-labelledby="graph-result-heading" aria-describedby="graph-explanation"></canvas>
+        </div>
+        <div class="graph-profile">
+          <label for="graph-profile-number">Inspect a profile</label>
+          <input type="range" id="graph-profile-number" min="1" value="1" step="1">
+          <output id="graph-profile-label" for="graph-profile-number"></output>
+        </div>
+        <ul class="graph-values" id="graph-values" aria-label="Model values for the selected profile"></ul>
+      </section>
+    </section>
+    <section id="about" hidden>
+      <header class="hero">
+        <h1>About the study</h1>
+        <p>We studied how simulated hospitals can train a shared model while keeping their records separate.</p>
+      </header>
+      <section class="card about-card">
+        <h2>What we compared</h2>
+        <p>We compared hospitals with similar patient groups and hospitals with different mixes of patients. We also tested how stronger privacy protection affected the model’s predictions and how consistently it explained them.</p>
+        <h2>How we trained the models</h2>
+        <p>Every prediction in Overview uses logistic regression, which combines the profile details to estimate how likely a study record is to carry the disease label.</p>
+        <ul class="training-methods">
+          <li><strong>Centralized.</strong> One model trains on all the pooled training records.</li>
+          <li><strong>Federated IID and Non-IID.</strong> Five simulated clients train on their own records. The server uses Federated Averaging (FedAvg) to combine their model weights, with a larger share for clients that have more training records.</li>
+          <li><strong>Federated with differential privacy.</strong> Each client limits how much one record can influence a training update and adds Gaussian noise before the server combines the model weights.</li>
+        </ul>
+        <p>After training, SHAP explains which inputs pushed a prediction toward either group.</p>
+        <h2>What we observed</h2>
+        <p>Moderate privacy protection kept predictions close to the comparison model. At the strongest setting we studied, test performance dropped and explanations varied more between runs. The drop in test performance was larger when hospitals saw different mixes of patients.</p>
+        <h2>Where to read the detailed results</h2>
+        <p>Use Compare Models to see the test results and how consistent the explanations were. The Study Report and Evaluator Guide covers the training and privacy settings.</p>
+        <a class="text-link" href="STUDY_REPORT_URL">Open the study report ↗</a>
+      </section>
+    </section>
+    <footer><b>HeartSheild AI</b><span>Educational research demo</span></footer>
+  </main>
+  <script id="prediction-data" type="application/json">/* INLINE_DATA */</script>
+  <script>/* INLINE_JS */</script>
+</body>
+</html>

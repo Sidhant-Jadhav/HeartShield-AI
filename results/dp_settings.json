@@ -1,0 +1,134 @@
+{
+  "source": "results/study.json",
+  "mechanism": "Per-example L2 clipping and Gaussian perturbation of the mean local gradient",
+  "accountant": "zCDP with composition across local steps and conversion to (epsilon, delta)",
+  "adjacency": "One replacement in a client of fixed size and membership",
+  "sampling": "Full batch at every local step",
+  "rounds": 36,
+  "local_steps_per_round": 3,
+  "noise_std_formula": "multiplier * 2 * clip / client_row_count",
+  "conditions": [
+    {
+      "condition": "central",
+      "mode": "central",
+      "enabled": false,
+      "privacy": null
+    },
+    {
+      "condition": "iid-off",
+      "mode": "iid",
+      "enabled": false,
+      "privacy": null
+    },
+    {
+      "condition": "iid-0.05",
+      "mode": "iid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 0.05,
+        "delta": 1e-06,
+        "rho": 4.515733051744104e-05,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 1093.535155726497
+      }
+    },
+    {
+      "condition": "iid-0.25",
+      "mode": "iid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 0.25,
+        "delta": 1e-06,
+        "rho": 0.00112085665836574,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 219.49359003891595
+      }
+    },
+    {
+      "condition": "iid-1",
+      "mode": "iid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 1,
+        "delta": 1e-06,
+        "rho": 0.01746890476912338,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 55.5986237209407
+      }
+    },
+    {
+      "condition": "iid-4",
+      "mode": "iid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 4,
+        "delta": 1e-06,
+        "rho": 0.2539355782894972,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 14.582604704091468
+      }
+    },
+    {
+      "condition": "noniid-off",
+      "mode": "noniid",
+      "enabled": false,
+      "privacy": null
+    },
+    {
+      "condition": "noniid-0.05",
+      "mode": "noniid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 0.05,
+        "delta": 1e-06,
+        "rho": 4.515733051744104e-05,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 1093.535155726497
+      }
+    },
+    {
+      "condition": "noniid-0.25",
+      "mode": "noniid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 0.25,
+        "delta": 1e-06,
+        "rho": 0.00112085665836574,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 219.49359003891595
+      }
+    },
+    {
+      "condition": "noniid-1",
+      "mode": "noniid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 1,
+        "delta": 1e-06,
+        "rho": 0.01746890476912338,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 55.5986237209407
+      }
+    },
+    {
+      "condition": "noniid-4",
+      "mode": "noniid",
+      "enabled": true,
+      "privacy": {
+        "epsilon": 4,
+        "delta": 1e-06,
+        "rho": 0.2539355782894972,
+        "steps": 108,
+        "clip": 3.0,
+        "multiplier": 14.582604704091468
+      }
+    }
+  ]
+}

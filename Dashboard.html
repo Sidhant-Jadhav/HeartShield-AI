@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HeartSheild AI | Prediction Overview</title>
+  <style>:root {
+  --bg: #f6f7f9;
+  --white: #fff;
+  --ink: #182e26;
+  --muted: #4d5d64;
+  --line: #dce3e7;
+  --forest: #153c31;
+  --green: #1e544a;
+  --field-border: #7f9087;
+  --toward-with: #b15835;
+  --toward-with-text: #853a22;
+  --toward-with-bg: #f9e8dd;
+  --toward-without: #426eae;
+  --toward-without-text: #315689;
+  --toward-without-bg: #e8f0fb;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--green); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #4a6ab6; outline-offset: 3px; }
+.skip { position: absolute; top: 8px; left: -1000px; background: white; padding: 10px 16px; z-index: 2; }
+.skip:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.topbar { background: var(--white); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1220px; margin: auto; padding: 12px clamp(16px, 3vw, 38px); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.brand { color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 1.24rem; font-weight: 760; letter-spacing: -.04em; }
+.brand-mark { display: grid; place-items: center; height: 36px; width: 36px; border-radius: 10px; background: var(--forest); color: #dceee6; font-size: 1.18rem; }
+nav { display: flex; flex-wrap: wrap; gap: 5px; }
+nav a { border-radius: 7px; padding: 7px 10px; text-decoration: none; color: var(--muted); font-size: .87rem; font-weight: 650; }
+nav a:hover, nav a[aria-current="page"] { color: var(--forest); background: #e8f0ed; }
+main { max-width: 1220px; margin: auto; padding: clamp(14px, 2vw, 26px) clamp(16px, 3vw, 38px) 0; }
+.hero { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+h1 { color: var(--forest); font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.045em; font-weight: 750; line-height: 1.12; }
+.hero p { color: var(--muted); margin-top: 6px; font-size: .93rem; line-height: 1.5; }
+.card { padding: clamp(17px, 2.3vw, 29px); margin-top: 15px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 3px 12px #182e2609; }
+.card h2 { font-size: 1.28rem; letter-spacing: -.03em; }
+.card-heading, .examples, .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.card-heading { justify-content: space-between; align-items: flex-start; }
+.card-heading p, #result-hint { margin-top: 5px; color: var(--muted); font-size: .92rem; }
+button { border-radius: 8px; padding: 8px 11px; min-height: 39px; border: 1px solid var(--line); background: #f2f5f6; color: var(--ink); font-size: .85rem; font-weight: 690; }
+button:hover { background: #e7ecef; }
+.fields { display: grid; grid-template-columns: 1fr 1.18fr .8fr; gap: 14px; margin: 16px 0; }
+fieldset { margin: 0; padding: 9px 12px 12px; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: #f8fafb; }
+legend { font-size: .85rem; color: var(--green); font-weight: 730; padding: 0 5px; margin-left: -3px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+#habit-fields { grid-template-columns: 1fr; }
+label { display: grid; align-content: end; gap: 4px; font-size: .77rem; font-weight: 650; color: #35474f; }
+input, select { background: var(--white); min-width: 0; width: 100%; min-height: 39px; padding: 7px; border: 1px solid var(--field-border); color: var(--ink); border-radius: 6px; font-size: .87rem; }
+.primary { background: var(--green); color: var(--white); border-color: transparent; padding-inline: 13px; }
+.primary:hover { background: #163f37; }
+.primary span { margin-left: 6px; }
+.reset { background: transparent; }
+.error { color: #9a2d23; margin-bottom: 8px; font-size: .88rem; }
+#result-heading, #comparison-heading, #explanation-heading, #performance-heading,
+#graph-heading, #graph-result-heading { scroll-margin-top: 16px; }
+.prediction-note { margin-top: 6px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.prediction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.outcome-box { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 8px; border-left: 4px solid #428969; background: #eaf5ed; }
+.outcome-box.positive { background: #fff2dd; border-left-color: #a96c2c; }
+.outcome-box h3 { font-size: .87rem; }
+.outcome { font-size: clamp(1rem, 1.6vw, 1.19rem); line-height: 1.3; letter-spacing: -.02em; font-weight: 720; }
+.outcome-box button { align-self: flex-start; min-height: 34px; margin-top: auto; padding: 5px 9px; background: var(--white); }
+.outcome-box button:hover { border-color: var(--green); }
+.outcome-box button[aria-pressed="true"] { background: var(--green); color: var(--white); }
+.prediction-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.result-model { margin-top: 5px; color: var(--muted); font-size: .84rem; font-weight: 650; }
+.result h3 { font-size: 1.03rem; }
+.comparison-choices label { display: flex; align-items: center; gap: 8px; min-height: 31px; cursor: pointer; font-size: .84rem; }
+.comparison-choices input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--green); }
+#comparison-status { margin-top: 12px; }
+.comparison-results th, .comparison-results td { white-space: normal; overflow-wrap: anywhere; }
+.comparison-results td button { min-height: 34px; padding: 5px 8px; white-space: nowrap; }
+.reason, .about-card p { max-width: 76ch; margin-top: 6px; font-size: .96rem; line-height: 1.6; }
+.result-reason { margin-top: 14px; padding: 12px 15px; background: #f2f5f6; border-radius: 9px; }
+.result-reason h3 { margin-top: 0; }
+.note { font-size: .78rem; line-height: 1.45; color: var(--muted); margin-top: 14px; }
+.about-card h2:not(:first-child) { margin-top: 17px; }
+.training-methods { max-width: 76ch; margin: 8px 0 0; padding-left: 21px; font-size: .96rem; line-height: 1.6; }
+.training-methods li + li { margin-top: 5px; }
+.text-link { display: inline-block; margin-top: 10px; font-weight: 680; }
+.study-charts-link { margin-right: 9px; }
+#comparison-start:not([hidden]) { margin-right: 14px; }
+.study-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.graph-choices { padding-top: 7px; }
+#graph-models { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px 10px; }
+#graph-models label { display: flex; gap: 7px; align-items: center; min-height: 31px; cursor: pointer; }
+#graph-models input { width: 16px; height: 16px; min-height: 0; margin: 0; flex: 0 0 16px; accent-color: var(--green); }
+.graph-actions { margin-top: 11px; }
+.graph-actions p { margin: 0; }
+.prediction-line-chart { margin-top: 13px; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); }
+#profile-chart { display: block; width: 100%; height: clamp(230px, 34vw, 360px); touch-action: pan-y; cursor: crosshair; }
+.graph-profile { display: grid; grid-template-columns: auto minmax(90px, 300px) auto; align-items: center; justify-content: start; gap: 10px; margin-top: 12px; }
+.graph-profile input[type="range"] { width: 100%; min-height: 30px; padding: 0; border: 0; accent-color: var(--green); }
+.graph-profile output { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.graph-values { list-style: none; margin: 9px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.graph-values li { display: grid; gap: 3px; padding: 8px 10px; border-left: 4px solid var(--line-color); border-radius: 6px; background: #f3f6f5; font-size: .78rem; line-height: 1.35; }
+.graph-values strong { font-size: 1.01rem; color: var(--line-color); font-variant-numeric: tabular-nums; }
+.chart-field, .chart-controls { margin-top: 12px; }
+.chart-controls { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
+.chart-controls > div { min-width: 0; }
+.chart-field select, .chart-controls select { margin-top: 4px; }
+.chart-field { width: min(100%, 285px); }
+.chart-description, .chart-summary { color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.chart-description { margin-top: 8px; min-height: 2.52rem; }
+.chart-summary { margin-top: 12px; padding: 9px 11px; border-radius: 7px; background: #f1f5f2; color: var(--ink); }
+.study-chart { --setting-width: 7rem; --reading-width: 3.38rem; --chart-gap: 8px; margin: 10px 0 0; }
+.study-legend, .study-bars { list-style: none; margin: 0; padding: 0; }
+.study-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-bottom: 9px; color: var(--muted); font-size: .76rem; }
+.study-legend li { display: flex; align-items: center; gap: 5px; }
+.study-legend li::before { content: ""; width: 13px; height: 8px; border-radius: 2px; background: var(--series-fill); }
+.series-iid { --series-fill: #237663; }
+.series-noniid { --series-fill: repeating-linear-gradient(135deg, #3f6591 0 4px, #5078a5 4px 6px); }
+.series-paired { --series-fill: #5e528c; }
+.study-legend .series-baseline::before { height: 0; border-top: 2px dashed #263f37; border-radius: 0; }
+.study-axis {
+  position: relative;
+  height: 1.15rem;
+  margin-left: calc(var(--setting-width) + var(--chart-gap));
+  margin-right: calc(var(--reading-width) + var(--chart-gap));
+  font-size: .7rem;
+  color: var(--muted);
+}
+.study-axis span { position: absolute; transform: translateX(-50%); }
+.study-axis span:first-child { left: 0; transform: none; }
+.study-axis span:nth-child(2) { left: 25%; }
+.study-axis span:nth-child(3) { left: 50%; }
+.study-axis span:nth-child(4) { left: 75%; }
+.study-axis span:last-child { right: 0; transform: none; }
+.study-bars > li, .study-bar-row { display: grid; align-items: center; gap: var(--chart-gap); }
+.study-bars > li { min-height: 46px; grid-template-columns: var(--setting-width) minmax(0, 1fr); padding: 4px 0; border-top: 1px solid #ebeff0; }
+.study-bars h3 { font-size: .79rem; font-weight: 670; line-height: 1.2; }
+.study-bar-row { grid-template-columns: minmax(0, 1fr) var(--reading-width); min-height: 18px; }
+.study-bar-track {
+  position: relative;
+  display: block;
+  height: 9px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(to right, #dce5e1 0 1px, #f0f4f3 1px 25%);
+}
+.study-bar-track.has-baseline::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--baseline-position); border-left: 2px dashed #263f37; }
+.study-bar-value { display: block; height: 100%; border-radius: inherit; background: var(--series-fill); }
+.study-reading { text-align: right; color: var(--ink); font-size: .75rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.shap-panel { margin-top: 17px; }
+.shap-panel h3 { margin-top: 0; font-size: 1.11rem; }
+.shap-panel > p, .disclosure p { margin-top: 5px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.shap-figure { margin: 12px 0 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+.plot-heading, .shap-bars li { display: grid; grid-template-columns: minmax(126px, .6fr) minmax(120px, 1.8fr) minmax(114px, .52fr); gap: 12px; align-items: center; padding: 8px 13px; }
+.plot-heading { background: #f1f6f2; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 700; font-size: .73rem; }
+.plot-axis { display: grid; grid-template-columns: 1fr 1fr; line-height: 1.15; }
+.axis-negative, .axis-positive { padding: 2px 7px; overflow-wrap: anywhere; }
+.axis-negative { color: var(--toward-without-text); text-align: left; }
+.axis-positive { color: var(--toward-with-text); text-align: right; border-left: 1px solid #9eaea4; }
+.shap-bars { margin: 0; padding: 0; list-style: none; }
+.shap-bars li { min-height: 37px; font-size: .83rem; }
+.shap-bars li + li { border-top: 1px solid #ebf1ec; }
+.shap-bars li:nth-child(even) { background: #fafcfb; }
+.feature-name { font-weight: 630; }
+.with { background: var(--toward-with); }
+.without { background: var(--toward-without); }
+.magnitude { background: #288469; }
+.shap-track { position: relative; display: block; height: 12px; border-radius: 5px; background: repeating-linear-gradient(to right, #e1ede6 0, #e1ede6 1px, #f0f6f2 1px, #f0f6f2 25%); }
+.shap-track.split { background: linear-gradient(to right, #eaf0fa 50%, #fcf0e9 50%); }
+.shap-track i { position: absolute; height: 100%; border-radius: 3px; }
+.shap-track.split::after { content: ""; position: absolute; height: 18px; left: 50%; top: -3px; border-left: 1px solid #718579; }
+.direction-label { justify-self: start; padding: 3px 6px; border-radius: 4px; line-height: 1.2; font-size: .7rem; font-weight: 720; }
+.direction-label.negative { color: var(--toward-without-text); background: var(--toward-without-bg); }
+.direction-label.positive { color: var(--toward-with-text); background: var(--toward-with-bg); }
+.direction-label.minimal { color: var(--muted); background: #edf2ee; }
+.global-heading, .global-shap li { grid-template-columns: minmax(126px, .62fr) minmax(90px, 2.2fr); }
+.global-heading .plot-reading { text-align: right; }
+.disclosure { margin-top: 12px; }
+.disclosure summary { cursor: pointer; color: var(--green); font-weight: 680; font-size: .84rem; }
+.shap-panel .table-wrap, .shap-data { max-width: 450px; }
+#shap-values td, #global-values td, #shap-values thead th:last-child, #global-values thead th:last-child { text-align: right; }
+.table-wrap { margin-top: 10px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .83rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e4efe7; }
+thead th { color: #315346; background: #ebf4ed; white-space: nowrap; }
+tbody th { font-weight: 650; }
+td { white-space: nowrap; }
+tbody tr:hover { background: #f4f9f5; }
+.card-heading label { max-width: min(100%, 340px); }
+footer { display: flex; justify-content: space-between; gap: 12px; padding: 17px 0; color: var(--muted); font-size: .76rem; }
+@media (max-width: 970px) {
+  .study-charts { grid-template-columns: 1fr; gap: 0; }
+  .chart-description { min-height: 0; }
+}
+@media (max-width: 740px) {
+  #graph-models, .graph-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .graph-profile { grid-template-columns: 1fr auto; gap: 3px 8px; }
+  .graph-profile input[type="range"] { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 800px) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fields fieldset:last-child { grid-column: 1 / -1; }
+  #habit-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 535px) {
+  .topbar-inner { flex-wrap: wrap; gap: 7px; }
+  nav a { font-size: .78rem; padding: 7px; }
+  .fields { grid-template-columns: 1fr; }
+  .chart-controls { grid-template-columns: 1fr; }
+  .study-chart { --setting-width: 4.5rem; --reading-width: 2.7rem; --chart-gap: 6px; }
+  .prediction-grid { grid-template-columns: 1fr; }
+  #comparison-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #comparison-selectors fieldset:first-child { grid-column: 1 / -1; }
+  .comparison-choices { padding-inline: 8px; }
+  .comparison-choices legend { font-size: .77rem; }
+  .comparison-choices label { font-size: .79rem; }
+  .fields fieldset:last-child { grid-column: auto; }
+  #measurement-fields label:has(select) { grid-column: 1 / -1; }
+  #habit-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .local-heading { display: block; }
+  .local-heading .plot-feature, .local-heading .plot-reading { display: none; }
+  .plot-heading, .shap-bars li { gap: 6px 8px; padding: 6px 9px; }
+  #local-shap li { grid-template-columns: minmax(90px, 1fr) auto; }
+  #local-shap .shap-track { grid-column: 1 / -1; grid-row: 2; }
+  .direction-label { grid-column: 2; grid-row: 1; justify-self: end; }
+  .global-heading, .global-shap li { grid-template-columns: minmax(98px, 1fr) minmax(80px, 1.2fr); }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">♥</span> HeartSheild AI</a>
+      <nav aria-label="Dashboard">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#models">Compare Models</a>
+        <a href="#compare-graph" data-graph-link hidden>Compare graph</a>
+        <a href="#about">About the study</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="overview">
+      <header class="hero">
+        <h1>Cardiovascular prediction</h1>
+        <p>Enter a fictional profile to see what three models predict and why.</p>
+      </header>
+      <form id="predict-form" class="card" autocomplete="off">
+        <div class="card-heading">
+          <div><h2>Profile details</h2><p>Fill in the fields or start with an example.</p></div>
+          <div class="examples">
+            <button type="button" data-example="lower">Load example A</button>
+            <button type="button" data-example="higher">Load example B</button>
+            <button type="button" data-example="borderline">Load borderline example</button>
+          </div>
+        </div>
+        <div class="fields">
+          <fieldset><legend>About the person</legend><div id="profile-fields" class="field-grid"></div></fieldset>
+          <fieldset><legend>Health measurements</legend><div id="measurement-fields" class="field-grid"></div></fieldset>
+          <fieldset><legend>Daily habits</legend><div id="habit-fields" class="field-grid"></div></fieldset>
+        </div>
+        <p id="prediction-error" class="error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="primary" type="submit">Show prediction <span aria-hidden="true">↓</span></button>
+          <button class="reset" type="reset">Clear fields</button>
+        </div>
+      </form>
+      <section class="card result" id="result" aria-labelledby="result-heading">
+        <h2 id="result-heading" tabindex="-1">Prediction results</h2>
+        <p id="result-hint">The three predictions and their explanations will appear here.</p>
+        <div id="prediction-content" hidden>
+          <p class="prediction-note">Each result shows which group of study records the profile most closely matches. The two federated models shown here use no added privacy.</p>
+          <div id="baseline-predictions" class="prediction-grid"></div>
+          <div class="prediction-actions">
+            <button class="primary" id="compare-button" type="button">Compare predictions <span aria-hidden="true">→</span></button>
+            <button id="profile-graph-button" type="button" hidden>Compare graph</button>
+          </div>
+          <section id="prediction-details" aria-labelledby="explanation-heading">
+            <div class="result-reason">
+              <h3 id="explanation-heading" tabindex="-1">Why this prediction?</h3>
+              <p id="result-model" class="result-model"></p>
+              <p id="reason" class="reason"></p>
+            </div>
+            <section class="shap-panel" aria-labelledby="local-title">
+              <h3 id="local-title">SHAP explanation for this profile</h3>
+              <p id="local-chart-note">The centre line is the model’s starting point. A longer bar shows a larger effect on this prediction.</p>
+              <figure class="shap-figure" aria-labelledby="local-title" aria-describedby="local-chart-note">
+                <figcaption class="plot-heading local-heading">
+                  <span class="plot-feature">Profile input</span>
+                  <span class="plot-axis"><span class="axis-negative">← Without disease</span><span class="axis-positive">With disease →</span></span>
+                  <span class="plot-reading">Direction</span>
+                </figcaption>
+                <ul id="local-shap" class="shap-bars" role="list"></ul>
+              </figure>
+              <details class="disclosure">
+                <summary>Show exact SHAP contributions</summary>
+                <p>These values show changes on the model’s log-odds scale. A positive value moves the prediction toward records with disease.</p>
+                <div class="table-wrap"><table id="shap-values"></table></div>
+              </details>
+            </section>
+          </section>
+        </div>
+        <p class="note">This educational demo estimates a label from the study dataset. A medical diagnosis requires a healthcare professional.</p>
+      </section>
+    </section>
+    <section id="models" hidden>
+      <header class="hero">
+        <h1>Compare Models</h1>
+        <p>IID clients have similar mixes of patients. Non-IID clients have different mixes.</p>
+      </header>
+      <div id="study-charts" class="study-charts">
+        <section class="card" aria-labelledby="performance-heading">
+          <h2 id="performance-heading" tabindex="-1">Test performance by privacy setting</h2>
+          <div class="chart-field">
+            <label for="performance-metric">Performance metric</label>
+            <select id="performance-metric"></select>
+          </div>
+          <p id="performance-description" class="chart-description"></p>
+          <figure id="performance-chart" class="study-chart" aria-labelledby="performance-heading" aria-describedby="performance-description"></figure>
+          <p id="performance-summary" class="chart-summary"></p>
+        </section>
+        <section class="card" aria-labelledby="stability-heading">
+          <h2 id="stability-heading">SHAP stability by privacy setting</h2>
+          <div class="chart-controls">
+            <div>
+              <label for="agreement-kind">What to compare</label>
+              <select id="agreement-kind" aria-label="Explanation comparison">
+                <option value="Repeat runs">Repeated fits of the same model</option>
+                <option value="Privacy vs no DP">Privacy setting vs no added privacy</option>
+                <option value="IID vs Non-IID">IID vs Non-IID</option>
+              </select>
+            </div>
+            <div>
+              <label for="stability-metric">SHAP measure</label>
+              <select id="stability-metric">
+                <option value="local_top3">Top inputs per profile</option>
+                <option value="top3">Top inputs across the test set</option>
+              </select>
+            </div>
+          </div>
+          <p id="stability-description" class="chart-description"></p>
+          <figure id="stability-chart" class="study-chart" aria-labelledby="stability-heading" aria-describedby="stability-description"></figure>
+          <p id="stability-summary" class="chart-summary"></p>
+          <details class="disclosure">
+            <summary>View SHAP stability table</summary>
+            <div class="table-wrap" tabindex="0" aria-label="Scrollable explanation stability results"><table id="agreement-table"></table></div>
+            <p>Full ranking agreement compares the order of all inputs. Higher values indicate more agreement.</p>
+          </details>
+        </section>
+      </div>
+      <section class="card" id="compare-predictions" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading" tabindex="-1">Compare predictions for your profile</h2>
+        <p id="comparison-instructions" class="prediction-note">Choose at least two models. Include a privacy setting to see whether it changes the predicted label for this profile.</p>
+        <div id="comparison-selectors" class="prediction-grid" role="group" aria-labelledby="comparison-instructions"></div>
+        <p id="comparison-status" class="prediction-note" role="status"></p>
+        <a id="comparison-start" class="text-link" href="#overview">Go to Overview</a>
+        <div id="comparison-results" class="table-wrap comparison-results" hidden><table id="comparison-table" aria-labelledby="comparison-heading"></table></div>
+        <a class="text-link study-charts-link" href="#study-charts">See study graphs ↑</a>
+        <a class="text-link" href="#compare-graph" data-graph-link hidden>Compare graph →</a>
+      </section>
+      <section class="card">
+        <div class="card-heading">
+          <div><h2>Test performance by model</h2><p>Federated results are averages across repeated fits. The centralized baseline is a single fit.</p></div>
+          <label for="model-family">Model family
+            <select id="model-family">
+              <option value="all">All model families</option>
+              <option value="central">Centralized baseline</option>
+              <option value="iid">Federated · IID-like</option>
+              <option value="noniid">Federated · Non-IID</option>
+            </select>
+          </label>
+        </div>
+        <p class="note">Privacy labels describe the relative settings in this study.</p>
+        <div class="table-wrap" tabindex="0" aria-label="Scrollable model comparison results"><table id="test-table"></table></div>
+        <details class="disclosure">
+          <summary>What the test metrics mean</summary>
+          <p><b>ROC-AUC</b> measures how well a model ranks records with the disease label above records without it. <b>Accuracy</b> is the share of correct predictions. <b>Precision</b> is the share of positive predictions that were correct. <b>Recall</b> is the share of positive records the model found. <b>F1</b> balances precision and recall. <b>Brier</b> measures probability error, where lower is better.</p>
+        </details>
+      </section>
+      <section class="card">
+        <div class="card-heading">
+          <div><h2 id="global-title">SHAP across the test dataset</h2><p id="global-chart-note">Longer bars show greater average influence across test profiles. The scale stays the same when you switch models.</p></div>
+          <label for="global-model">Model <select id="global-model"></select></label>
+        </div>
+        <figure class="shap-figure" aria-labelledby="global-title" aria-describedby="global-chart-note">
+          <figcaption class="plot-heading global-heading"><span class="plot-feature">Profile input</span><span class="plot-reading">Average influence →</span></figcaption>
+          <ul id="global-shap" class="shap-bars global-shap" role="list"></ul>
+        </figure>
+        <details class="disclosure">
+          <summary>Show average SHAP values</summary>
+          <p>Mean absolute SHAP measures the size of each effect across profiles, regardless of direction.</p>
+          <div class="table-wrap shap-data"><table id="global-values"></table></div>
+        </details>
+      </section>
+    </section>
+    <section id="graph" hidden>
+      <header class="hero">
+        <h1 id="graph-heading" tabindex="-1">Compare prediction graphs</h1>
+        <p>Choose models to see how their predictions line up on the same held-out records.</p>
+      </header>
+      <form id="graph-form" class="card" aria-labelledby="graph-options-heading">
+        <h2 id="graph-options-heading">Choose models for the graph</h2>
+        <fieldset class="graph-choices">
+          <legend>Models to include</legend>
+          <div id="graph-models"></div>
+        </fieldset>
+        <div class="form-actions graph-actions">
+          <button class="primary" type="submit">Generate graph</button>
+          <p id="graph-status" class="prediction-note" role="status"></p>
+        </div>
+      </form>
+      <section class="card" id="graph-output" aria-labelledby="graph-result-heading" hidden>
+        <h2 id="graph-result-heading" tabindex="-1">Predicted chance by profile</h2>
+        <p id="graph-explanation" class="prediction-note">Each point shows a model’s predicted chance of recorded cardiovascular disease. All lines use the same held-out profiles, ordered by the centralized score.</p>
+        <div class="prediction-line-chart">
+          <canvas id="profile-chart" role="img" aria-labelledby="graph-result-heading" aria-describedby="graph-explanation"></canvas>
+        </div>
+        <div class="graph-profile">
+          <label for="graph-profile-number">Inspect a profile</label>
+          <input type="range" id="graph-profile-number" min="1" value="1" step="1">
+          <output id="graph-profile-label" for="graph-profile-number"></output>
+        </div>
+        <ul class="graph-values" id="graph-values" aria-label="Model values for the selected profile"></ul>
+      </section>
+    </section>
+    <section id="about" hidden>
+      <header class="hero">
+        <h1>About the study</h1>
+        <p>We studied how simulated hospitals can train a shared model while keeping their records separate.</p>
+      </header>
+      <section class="card about-card">
+        <h2>What we compared</h2>
+        <p>We compared hospitals with similar patient groups and hospitals with different mixes of patients. We also tested how stronger privacy protection affected the model’s predictions and how consistently it explained them.</p>
+        <h2>How we trained the models</h2>
+        <p>Every prediction in Overview uses logistic regression, which combines the profile details to estimate how likely a study record is to carry the disease label.</p>
+        <ul class="training-methods">
+          <li><strong>Centralized.</strong> One model trains on all the pooled training records.</li>
+          <li><strong>Federated IID and Non-IID.</strong> Five simulated clients train on their own records. The server uses Federated Averaging (FedAvg) to combine their model weights, with a larger share for clients that have more training records.</li>
+          <li><strong>Federated with differential privacy.</strong> Each client limits how much one record can influence a training update and adds Gaussian noise before the server combines the model weights.</li>
+        </ul>
+        <p>After training, SHAP explains which inputs pushed a prediction toward either group.</p>
+        <h2>What we observed</h2>
+        <p>Moderate privacy protection kept predictions close to the comparison model. At the strongest setting we studied, test performance dropped and explanations varied more between runs. The drop in test performance was larger when hospitals saw different mixes of patients.</p>
+        <h2>Where to read the detailed results</h2>
+        <p>Use Compare Models to see the test results and how consistent the explanations were. The Study Report and Evaluator Guide covers the training and privacy settings.</p>
+        <a class="text-link" href="docs/Study%20Report%20and%20Evaluator%20Guide.pdf">Open the study report ↗</a>
+      </section>
+    </section>
+    <footer><b>HeartSheild AI</b><span>Educational research demo</span></footer>
+  </main>
+  <script id="prediction-data" type="application/json">{"inputs":[{"id":"age","label":"Age","min":18,"max":100,"step":0.1,"unit":"years"},{"id":"gender","label":"Gender (dataset field)","options":["Female","Male"],"first":1},{"id":"height","label":"Height","min":120,"max":220,"step":0.1,"unit":"cm"},{"id":"weight","label":"Weight","min":30,"max":220,"step":0.1,"unit":"kg"},{"id":"ap_hi","label":"Systolic blood pressure","min":70,"max":250,"step":1,"unit":"mmHg"},{"id":"ap_lo","label":"Diastolic blood pressure","min":40,"max":150,"step":1,"unit":"mmHg"},{"id":"cholesterol","label":"Cholesterol category","options":["Normal","Above normal","Well above normal"],"first":1},{"id":"gluc","label":"Glucose category","options":["Normal","Above normal","Well above normal"],"first":1},{"id":"smoke","label":"Smoking","options":["No","Yes"],"first":0},{"id":"alco","label":"Alcohol intake","options":["No","Yes"],"first":0},{"id":"active","label":"Physically active","options":["No","Yes"],"first":0}],"groups":[{"id":"age","label":"Age","ramps":[[29,40],[40,50],[50,57],[57,65]]},{"id":"gender","label":"Gender (dataset field)","levels":[2]},{"id":"bmi","label":"Body size (BMI)","ramps":[[15,20],[20,25],[25,30],[30,40],[40,55]]},{"id":"ap_hi","label":"Systolic blood pressure","ramps":[[90,110],[110,120],[120,130],[130,140],[140,160],[160,200],[200,250]]},{"id":"ap_lo","label":"Diastolic blood pressure","ramps":[[45,65],[65,75],[75,85],[85,95],[95,110],[110,150]]},{"id":"cholesterol","label":"Cholesterol","levels":[2,3]},{"id":"gluc","label":"Glucose","levels":[2,3]},{"id":"smoke","label":"Smoking","levels":[1]},{"id":"alco","label":"Alcohol intake","levels":[1]},{"id":"active","label":"Physical activity","levels":[1]}],"reference":[1.0,0.49924590970525423,0.3489437736550324,0.012727974939705677,-0.3513993609286171,-0.1488772236803733,0.49303813989270473,0.3476374418719738,-0.07452349755588503,-0.3953742685514334,-0.4936582695980051,0.4654418197725284,0.31646252551764364,-0.08979294254884805,-0.22892971711869353,-0.4050379119276756,-0.4900772820064158,-0.49966462525517646,0.48983668708078154,0.3826334208223972,0.04890638670166229,-0.3172207640711577,-0.47085642072518447,-0.4989100320793234,-0.3641003207932342,-0.3862642169728784,-0.4224263633712453,-0.4214056576261301,-0.4113444152814232,-0.4457567804024497,0.30285797608632253],"bmi_range":[12,70],"models":[{"id":"central-no-added-privacy","mode":"central","privacy_label":"No added privacy","weights":[0.21334059855631687,0.08312750156126017,0.395498943184191,0.3705198068788802,0.4591221655737403,0.02353678677945871,0.10229278428881222,0.2968233506191598,0.13240007888491664,0.1129457527167491,-0.0690053840892535,0.1884753782676488,0.3351204492860361,0.7386424765686053,0.9373777564729338,0.2700708790006592,-0.058054680701053386,-0.0777012189177328,0.06939382949829913,0.08536836505019184,0.22887611630733817,0.19200011629880573,-0.03234451611675201,-0.0753806394627788,0.23758185828404269,0.7355966079907081,0.04391050097248668,-0.10960415975233019,-0.10148657869954054,-0.17106355943921567,-0.21521247996324264],"importance":[0.2806469987319132,0.010721278792086796,0.10998533055745648,0.7393099435537173,0.11371379537561364,0.17235762754988743,0.015978615537376728,0.016404920071378143,0.01772871140487856,0.06790594045545559],"metrics":{"auc":0.7907165248047541,"accuracy":0.7230443974630021,"precision":0.7649458932056058,"recall":0.6354258768051871,"f1":0.694196248893182,"brier":0.18616670819081266}},{"id":"iid-no-added-privacy","mode":"iid","privacy_label":"No added privacy","weights":[0.21329663875083557,0.08311528700557953,0.3956219868687853,0.37059165267161787,0.4592166540150749,0.02370380018380549,0.10230641783571859,0.29713796164142264,0.13231171532662978,0.1127994950526107,-0.06893823812686947,0.18848216519351402,0.3352284242582378,0.7386239851749651,0.9372784107147313,0.27017428828605305,-0.05798238543619689,-0.07768928741428048,0.06941128256614765,0.08541688775901637,0.22894550266442695,0.19214025349795924,-0.032261125020383453,-0.07535295507656604,0.23756790803283967,0.7357140125017818,0.044077978961049265,-0.10969265527347301,-0.10148292387215642,-0.17121563736205148,-0.21527822761978016],"importance":[0.2806698805279616,0.010736797035270973,0.10999648016356116,0.7393342948146163,0.11374764223660776,0.17236977776738066,0.01597744088390062,0.016408121383089398,0.01772945972103662,0.06791346907946243],"metrics":{"auc":0.7907156445860617,"accuracy":0.7230589779106218,"precision":0.7649542314144314,"recall":0.6354553492484527,"f1":0.6942172695588469,"brier":0.18616639293502196}},{"id":"iid-strongest","mode":"iid","privacy_label":"Strongest","weights":[-2.859923906839788,2.287040755891772,1.8544000442946684,2.8355685495649707,1.5793704085784566,-4.578393263610666,2.2473265568017218,-2.020948925802548,2.7099906961960034,-0.3722608642830252,0.5305718473970442,0.31098638694076053,1.5262776734710062,1.2293909730602475,0.44553457915722755,3.401473020044274,-7.975332772543934,1.1259485363790864,0.7214850167672189,-4.3036390721128015,-0.6867052091429724,2.2361158470873166,-3.373121547363839,-6.304211710074674,2.0095099709156767,1.4121369388430627,0.7244539366241889,6.204873788836204,3.0103842969738124,0.4072260467757276,-1.9578403109384817],"importance":[1.330437580027337,1.2515788930062275,1.034615934477798,2.171014641288996,1.0765487166624204,0.7948092916768897,0.4375174129835974,0.36062209122999767,0.22620293008216233,0.7106881487519876],"metrics":{"auc":0.711376401370879,"accuracy":0.6570387110884305,"precision":0.688740479972504,"recall":0.5650751547303272,"f1":0.6161608993125128,"brier":0.28613603313693803}},{"id":"iid-strong","mode":"iid","privacy_label":"Strong","weights":[-0.014531107262785692,-0.5819431505082949,-0.05907771929734334,0.4105247255369048,0.08658695829626246,-0.8486514290009296,0.5894975061421341,0.7222595703919755,-0.2836877482711784,-0.2510768740919691,-0.7314333398092222,0.23043324863845083,0.2523283454119287,0.8380571033883212,1.2977704666885228,0.12809381196525862,-0.22000311884654977,0.9763614149760005,1.0971322912037391,-0.14779566645044637,0.7400678621041539,-0.11977087634233584,-0.1525854305875372,-0.47583501832959735,0.4596498196963921,1.2698508191542683,0.28766185953220313,0.7380424537178226,0.5521178220766534,-0.7220959570135135,-0.3767110505310366],"importance":[0.30293877424077886,0.19105111088632695,0.16909708222808548,0.7674204180761219,0.26443464729116667,0.2182273513032516,0.06096059036116862,0.051625618514730263,0.04809193270707224,0.08045604895397955],"metrics":{"auc":0.770388418397115,"accuracy":0.7017569439381789,"precision":0.7399050776318419,"recall":0.6455938697318008,"f1":0.6795195089850554,"brier":0.2010326615986656}},{"id":"iid-moderate","mode":"iid","privacy_label":"Moderate","weights":[0.2794558373646652,0.029078247581284782,0.246720749468745,0.430320198070071,0.3745606756199388,0.1458927838521288,0.02937857530786742,0.3857980762344134,0.28994878425963416,-0.08573736352597049,-0.03171596616990782,0.27373909601950763,0.24146471529593042,0.5790957190087799,0.8957851757094927,0.2638600966194948,-0.05747320602001557,0.0032310113031194347,-0.005630673198018901,0.024834424986204997,0.1381115744878109,0.42687268190742556,0.032553751457788216,-0.16415526977216968,0.15763807537319857,0.7027800230390382,0.026740666671155718,0.0035403392386654533,-0.13767988971024983,-0.18799713899813647,-0.3060011090471086],"importance":[0.28396196951468333,0.038262407994516565,0.12089440589638908,0.6891905039666024,0.13542392355971022,0.18368371291055485,0.014346038794758733,0.034789567324372196,0.013922457144131983,0.06707007628360015],"metrics":{"auc":0.7900863562573323,"accuracy":0.7235984544725522,"precision":0.7685535298069551,"recall":0.631918656056587,"f1":0.6933579875305608,"brier":0.1871039100939083}},{"id":"iid-light","mode":"iid","privacy_label":"Light","weights":[0.15623528076808033,0.11975412096655118,0.45085488129411627,0.34061620690934513,0.48819188930407825,0.027235554902198263,0.006119407670209263,0.2826899567987433,0.1385147653387391,0.12254154331963894,-0.08551111723241639,0.22661955018096422,0.2825112198960612,0.7349788708485455,0.9518628933596979,0.2641715042690075,-0.14380825050248933,-0.1307782663916444,-0.007184231066793267,0.11001698981212661,0.25144102473316277,0.1720040168950328,-0.08309392041231126,-0.09313116228963343,0.24533238769470828,0.7559058239196746,0.01149104604991097,-0.1402625742725984,-0.08349685758764765,-0.15825640630378807,-0.23925254403729207],"importance":[0.28350103246853087,0.015468582695967093,0.10946881929216343,0.7368434064230813,0.11679182291083004,0.1761829752395082,0.018508245496072002,0.017503689469682594,0.016988256032591593,0.06673732929280192],"metrics":{"auc":0.7908075572770421,"accuracy":0.7234234891011153,"precision":0.7668180912150484,"recall":0.6336280577659887,"f1":0.6938823596683352,"brier":0.1861814043924082}},{"id":"noniid-no-added-privacy","mode":"noniid","privacy_label":"No added privacy","weights":[0.1911984446404514,0.07515034078044353,0.38717961039592835,0.3986625731881018,0.4147922196036269,0.018929983639173496,0.09506227613156203,0.28904109785620974,0.15766239083683056,0.09785216953274642,-0.06485809341705691,0.16716360157090487,0.34342909323720944,0.7720700806391507,0.8926839855509846,0.2532899308361722,-0.057284352633142424,-0.07022718676018497,0.06288477865508509,0.08389980552751763,0.25135388352840055,0.2000204566153027,-0.03186991553937058,-0.067235974360847,0.22894253058604236,0.6990578670963027,0.03021238609822199,-0.0954941067532462,-0.07793656463817315,-0.16122785311504825,-0.20454557883474533],"importance":[0.28440712967141446,0.010749911088539787,0.11274323673628392,0.7416144434013537,0.11876262247454808,0.1635667090904808,0.01265125578463265,0.014858769403960794,0.016538142370118296,0.06735670577854654],"metrics":{"auc":0.7902587090304443,"accuracy":0.7224174382153532,"precision":0.7665956560313834,"recall":0.6310344827586206,"f1":0.6922400283886152,"brier":0.18644856525394105}},{"id":"noniid-strongest","mode":"noniid","privacy_label":"Strongest","weights":[-0.45838031027411574,-0.1145752118675114,3.176050065624745,-0.8372776158008803,-4.410998906719717,0.5908820019810869,-0.3373687751707281,-0.49366899509479156,2.6311323305806407,-3.6136021613598985,4.28230592385033,-1.1701666732301905,3.7423964596457284,0.9340680413514684,7.506023324883434,0.1934559598051159,-5.487167856443034,-0.5414938799552019,-5.348385925866634,0.5830533611958755,-1.1328731087748023,0.9946931437980413,1.1265717233834396,-2.5595791563768837,-1.4074011965760342,-0.1625518784053537,0.2849557250685682,-2.200494780939663,-0.30179687726910254,3.455631780051061,3.5932852631539696],"importance":[0.9545436342660685,0.47477477219021225,1.0953335205101815,2.8648338226343784,0.7979751598993463,0.7144652237160181,0.5260292992954222,0.1859499851874226,0.35531236477132294,0.535190507455031],"metrics":{"auc":0.6743702301023482,"accuracy":0.6298170153823722,"precision":0.6396152675023361,"recall":0.5974358974358974,"f1":0.6152707787624875,"brier":0.2982388875397101}},{"id":"noniid-strong","mode":"noniid","privacy_label":"Strong","weights":[0.3575343841305124,-0.08329012427215707,0.18088343212199143,-0.30323833560985974,0.9261514847893688,-0.4487448391142042,-1.5000164211477698,0.33488498686751106,-0.04164569955390402,0.75974253824379,-0.8692720662444737,-0.3291522448026861,1.2346202131153063,1.2535621832990451,0.8122419383361987,0.12470059000299447,0.5179117358167804,-0.08259798660623138,0.6800890473052651,-0.2765130180385489,0.11661133010617636,0.6864795738718724,-0.5770880142765134,-0.8766848298234481,0.004052921632459172,0.3893252883914906,0.1446285716735777,0.5780303424781056,0.7511075315420302,-1.2001964754522831,-0.06611652989489733],"importance":[0.25002182151816044,0.1305603687657603,0.1666157713298646,0.8501936217683909,0.2401885129696486,0.14926485478223223,0.08423723038406987,0.06777079087852447,0.06566146473500183,0.12706440377763817],"metrics":{"auc":0.7674341790959286,"accuracy":0.7078953123860903,"precision":0.7685813113840324,"recall":0.587385794282346,"f1":0.6649503099031332,"brier":0.19979151388063593}},{"id":"noniid-moderate","mode":"noniid","privacy_label":"Moderate","weights":[-0.04987702105180033,0.35410563216990654,0.3704861280542681,0.44881493128620226,0.6522661791343224,0.0814288057462707,0.1525068648235445,0.20054893820748768,0.30692249054278237,-0.018613322181969816,0.0162720615112986,0.3472757255838215,0.29446364995105917,0.8556739908791814,0.8538230743957407,0.36057054166175817,0.011126346652690102,-0.20385475208840967,-0.0579497079192045,0.3743133978737642,0.09858980761818337,0.07844526173629543,-0.03223689792657858,-0.090957131936294,0.22851796206299085,0.8049807639461649,0.11073790263530456,-0.019859347879418638,-0.17638377905642322,-0.18888567814343965,-0.17676280435837152],"importance":[0.3270609782471096,0.04500146552706886,0.09649884686941854,0.7564789788614796,0.12874284647948347,0.16272099455722916,0.029269798599190468,0.025754317676293055,0.017608483902964996,0.04721088135814113],"metrics":{"auc":0.7882169716114162,"accuracy":0.7223299555296349,"precision":0.7624744743078498,"recall":0.6373415856174477,"f1":0.6942819368896739,"brier":0.18741941330217218}},{"id":"noniid-light","mode":"noniid","privacy_label":"Light","weights":[0.17740366818525902,-0.014999122551786353,0.38826767409484264,0.37611609567602067,0.399929160237899,0.03591633100840457,0.05595313575446532,0.2498936333923765,0.1618307394294144,0.12147237474841466,-0.08816552514743989,0.20498579502917136,0.3711293923803891,0.7050268761468159,0.9104071962547611,0.25915735259049627,-0.0943402858364006,-0.06438283323789325,0.06546993457735402,0.07210606963926833,0.2424551501468892,0.23994698133414527,-0.034384014964741846,-0.07235718522031127,0.24992315044890337,0.7038421575383945,-0.017888834010540536,-0.11599373034493127,-0.09417554227519141,-0.20837242541271556,-0.23725671178922125],"importance":[0.27910104484762527,0.015633615569103452,0.11501022924856734,0.7392339044810763,0.11741846459007046,0.16685167122467143,0.013948863007277486,0.014518819945310351,0.018682013255223562,0.06860358285714926],"metrics":{"auc":0.7902261664524163,"accuracy":0.722767368958227,"precision":0.7662200266019289,"recall":0.6326554671382257,"f1":0.6930504102943951,"brier":0.18642363134544823}}],"default":"iid-moderate","stability":[{"kind":"Repeat runs","left":"iid-no-added-privacy","right":"iid-no-added-privacy","top3":1.0,"spearman":1.0,"local_top3":0.99921875},{"kind":"IID vs Non-IID","left":"iid-no-added-privacy","right":"noniid-no-added-privacy","top3":1.0,"spearman":0.9927272727272726,"local_top3":0.977734375},{"kind":"Repeat runs","left":"iid-strongest","right":"iid-strongest","top3":0.5333333333333333,"spearman":0.43272727272727274,"local_top3":0.5327473958333334},{"kind":"Privacy vs no DP","left":"iid-no-added-privacy","right":"iid-strongest","top3":0.6666666666666666,"spearman":0.5345454545454545,"local_top3":0.5821614583333333},{"kind":"IID vs Non-IID","left":"iid-strongest","right":"noniid-strongest","top3":0.5999999999999999,"spearman":0.4036363636363636,"local_top3":0.551953125},{"kind":"Repeat runs","left":"iid-strong","right":"iid-strong","top3":0.6666666666666666,"spearman":0.8024242424242424,"local_top3":0.6376953125},{"kind":"Privacy vs no DP","left":"iid-no-added-privacy","right":"iid-strong","top3":0.6666666666666666,"spearman":0.6872727272727273,"local_top3":0.719140625},{"kind":"IID vs Non-IID","left":"iid-strong","right":"noniid-strong","top3":0.7333333333333332,"spearman":0.7503030303030302,"local_top3":0.6462239583333333},{"kind":"Repeat runs","left":"iid-moderate","right":"iid-moderate","top3":0.8666666666666666,"spearman":0.9478787878787879,"local_top3":0.84609375},{"kind":"Privacy vs no DP","left":"iid-no-added-privacy","right":"iid-moderate","top3":0.9333333333333332,"spearman":0.9103030303030302,"local_top3":0.8907552083333334},{"kind":"IID vs Non-IID","left":"iid-moderate","right":"noniid-moderate","top3":0.7999999999999999,"spearman":0.9030303030303031,"local_top3":0.8701822916666668},{"kind":"Repeat runs","left":"iid-light","right":"iid-light","top3":1.0,"spearman":0.9345454545454546,"local_top3":0.9577473958333333},{"kind":"Privacy vs no DP","left":"iid-no-added-privacy","right":"iid-light","top3":1.0,"spearman":0.9442424242424241,"local_top3":0.9720052083333334},{"kind":"IID vs Non-IID","left":"iid-light","right":"noniid-light","top3":1.0,"spearman":0.9466666666666667,"local_top3":0.9509114583333333},{"kind":"Repeat runs","left":"noniid-no-added-privacy","right":"noniid-no-added-privacy","top3":1.0,"spearman":0.983030303030303,"local_top3":0.985546875},{"kind":"Repeat runs","left":"noniid-strongest","right":"noniid-strongest","top3":0.4999999999999999,"spearman":0.4545454545454546,"local_top3":0.5969401041666667},{"kind":"Privacy vs no DP","left":"noniid-no-added-privacy","right":"noniid-strongest","top3":0.6,"spearman":0.6460606060606061,"local_top3":0.6415364583333333},{"kind":"Repeat runs","left":"noniid-strong","right":"noniid-strong","top3":0.6333333333333333,"spearman":0.6327272727272727,"local_top3":0.6102864583333333},{"kind":"Privacy vs no DP","left":"noniid-no-added-privacy","right":"noniid-strong","top3":0.5333333333333333,"spearman":0.6654545454545454,"local_top3":0.6609375},{"kind":"Repeat runs","left":"noniid-moderate","right":"noniid-moderate","top3":0.7666666666666667,"spearman":0.8496969696969696,"local_top3":0.830078125},{"kind":"Privacy vs no DP","left":"noniid-no-added-privacy","right":"noniid-moderate","top3":0.8666666666666666,"spearman":0.8157575757575758,"local_top3":0.8740885416666666},{"kind":"Repeat runs","left":"noniid-light","right":"noniid-light","top3":1.0,"spearman":0.9466666666666667,"local_top3":0.9563802083333334},{"kind":"Privacy vs no DP","left":"noniid-no-added-privacy","right":"noniid-light","top3":1.0,"spearman":0.9515151515151515,"local_top3":0.9731770833333334}],"presets":{"lower":[44,1,166,64,112,72,1,1,0,0,1],"higher":[61,2,174,91,153,94,3,2,0,0,0],"borderline":[55,1,164,72,127,82,2,1,0,0,1]},"threshold":0.5,"graph_scores":{"central-no-added-privacy":[0.14497,0.227007,0.266612,0.301599,0.30505,0.305831,0.338895,0.344575,0.347886,0.373168,0.391569,0.403866,0.424539,0.446673,0.489086,0.50081,0.65435,0.68784,0.690624,0.807798,0.821049,0.83958,0.888056,0.893474],"iid-no-added-privacy":[0.144929,0.226956,0.266585,0.301547,0.305043,0.305812,0.338888,0.344573,0.34792,0.373144,0.391561,0.403873,0.424555,0.446745,0.489103,0.500864,0.65441,0.687832,0.690623,0.807859,0.821032,0.839568,0.888066,0.893494],"iid-strongest":[0.001086,0.701569,0.084501,0.087492,0.005129,0.011893,0.026937,0.023328,0.00023,0.182866,0.135249,0.119366,0.305239,0.00343,0.447901,0.014244,0.005761,0.837394,0.543296,0.013952,0.98715,0.962704,0.999992,0.592462],"iid-strong":[0.213881,0.427768,0.247785,0.356374,0.326998,0.277478,0.355461,0.350925,0.186304,0.319924,0.353831,0.388824,0.475761,0.304979,0.384804,0.20136,0.421967,0.586164,0.478743,0.814133,0.858748,0.897753,0.961016,0.791232],"iid-moderate":[0.158504,0.229184,0.242689,0.264845,0.266193,0.286914,0.301837,0.318181,0.348332,0.32207,0.342736,0.381146,0.406514,0.461415,0.46152,0.512165,0.598451,0.633498,0.629429,0.796889,0.769284,0.809919,0.881225,0.891833],"iid-light":[0.142333,0.228789,0.261109,0.310911,0.303819,0.306518,0.334548,0.341246,0.345546,0.371021,0.388943,0.398732,0.424768,0.447524,0.489065,0.501965,0.653488,0.685951,0.691299,0.798961,0.822572,0.840013,0.88826,0.897448],"noniid-no-added-privacy":[0.139715,0.22567,0.260206,0.296879,0.299865,0.302548,0.336814,0.342575,0.344687,0.369131,0.38669,0.403149,0.419878,0.440082,0.482533,0.49452,0.651659,0.697207,0.681516,0.806885,0.815577,0.840955,0.884799,0.890633],"noniid-strongest":[0.004943,0.005796,0.779149,0.011346,0.719271,0.94076,0.638743,0.800567,0.881392,0.235254,0.191228,0.612358,0.022481,0.031276,0.138782,0.344082,0.140849,0.419891,0.415306,0.999605,0.999975,0.999955,0.578086,0.978693],"noniid-strong":[0.102402,0.144888,0.286477,0.077617,0.282238,0.296974,0.244756,0.265672,0.188768,0.276342,0.297378,0.273808,0.267148,0.203095,0.410921,0.30446,0.613715,0.792963,0.607578,0.910383,0.774881,0.797333,0.944815,0.863678],"noniid-moderate":[0.114169,0.217413,0.21235,0.276898,0.257371,0.275344,0.298705,0.307584,0.322881,0.36109,0.376259,0.383936,0.38036,0.413765,0.512474,0.547186,0.690731,0.677207,0.73066,0.765882,0.826809,0.821786,0.895447,0.897092],"noniid-light":[0.13736,0.216804,0.261983,0.295031,0.298577,0.302408,0.333881,0.339148,0.345206,0.367119,0.382606,0.396641,0.422718,0.445419,0.473535,0.490003,0.63132,0.684207,0.675027,0.800384,0.811238,0.836956,0.878994,0.889511]}}</script>
+  <script>"use strict";
+
+const data = JSON.parse(document.getElementById("prediction-data").textContent);
+const byId = id => document.getElementById(id);
+const form = byId("predict-form");
+const resultHint = byId("result-hint");
+const predictionContent = byId("prediction-content");
+const error = byId("prediction-error");
+const models = new Map(data.models.map(model => [model.id, model]));
+const modeNames = {central: "Centralized baseline", iid: "Federated · IID", noniid: "Federated · Non-IID"};
+const baselineModels = data.models.filter(model => model.privacy_label === "No added privacy");
+const privacySettings = ["No added privacy", "Light", "Moderate", "Strong", "Strongest"];
+const federatedSeries = {iid: "Federated IID", noniid: "Federated Non-IID"};
+const performanceMetrics = {
+  auc: {label: "Telling the two groups apart", description: "Higher bars mean the predictions did a better job of separating study records with and without recorded disease."},
+  accuracy: {label: "Correct predictions", description: "Higher is better. This shows the share of study records classified correctly."},
+  precision: {label: "Correct flags for disease", description: "Higher is better. Of the records flagged as having disease, this shows the share that carried that label in the study."},
+  recall: {label: "Disease cases found", description: "Higher is better. Of all the records with disease in the study, this shows the share that were correctly flagged."},
+  f1: {label: "Balance of flags and cases found", description: "Higher is better. This rewards finding more cases while keeping mistaken flags low."},
+  brier: {label: "Error in predicted chances", description: "Lower is better. This measures how far the predicted chances were from the recorded outcomes."}
+};
+const listFormatter = new Intl.ListFormat("en", {style: "long", type: "conjunction"});
+const comparisonIds = new Set(baselineModels.map(model => model.id));
+const graphSelection = new Set(comparisonIds);
+const graphScores = data.graph_scores;
+const graphColors = [
+  "#1e6658", "#3558a0", "#793c98", "#9a3560", "#58742d", "#156d81",
+  "#ad5428", "#765509", "#453873", "#b13a48", "#187775"
+];
+let graphLines = [];
+let graphProfile = 0;
+const globalSelect = byId("global-model");
+const globalChartMax = Math.max(Number.EPSILON, ...data.models.flatMap(model => model.importance));
+// Compare Models uses the last submitted answers. Form edits clear this snapshot.
+let submittedProfile = null;
+
+const measurementIds = ["ap_hi", "ap_lo", "cholesterol", "gluc"];
+const habitIds = ["smoke", "alco", "active"];
+const inputLabels = {
+  gender: "Gender as recorded",
+  ap_hi: "Upper blood pressure",
+  ap_lo: "Lower blood pressure",
+  gluc: "Blood sugar category",
+  smoke: "Do they smoke?",
+  alco: "Do they drink alcohol?",
+  active: "Are they physically active?"
+};
+
+function buildFields() {
+  for (const field of data.inputs) {
+    const label = document.createElement("label");
+    label.htmlFor = field.id;
+    label.textContent = (inputLabels[field.id] ?? field.label) + (field.unit ? " (" + field.unit + ")" : "");
+    const input = document.createElement(field.options ? "select" : "input");
+    Object.assign(input, {id: field.id, name: field.id, required: true});
+    if (field.options) {
+      const placeholder = new Option("Choose…", "", true, true);
+      placeholder.disabled = true;
+      input.add(placeholder);
+      field.options.forEach((name, index) => input.add(new Option(name, field.first + index)));
+    } else {
+      Object.assign(input, {type: "number", min: field.min, max: field.max, step: field.step});
+    }
+    label.append(input);
+    const section = measurementIds.includes(field.id) ? "measurement" :
+      habitIds.includes(field.id) ? "habit" : "profile";
+    byId(section + "-fields").append(label);
+  }
+}
+
+function clearPrediction(message = "The three predictions and their explanations will appear here.") {
+  submittedProfile = null;
+  resultHint.textContent = message;
+  resultHint.hidden = false;
+  predictionContent.hidden = true;
+  error.hidden = true;
+}
+
+function modelName(model) {
+  return model.mode === "central" ? modeNames.central : modeNames[model.mode] + " · " + model.privacy_label;
+}
+
+function buildModelMenus() {
+  for (const [mode, name] of Object.entries(modeNames)) {
+    const options = document.createElement("optgroup");
+    options.label = name;
+    const choices = document.createElement("fieldset");
+    choices.className = "comparison-choices";
+    const legend = document.createElement("legend");
+    legend.textContent = mode === "central" ? "Centralized" : name;
+    choices.append(legend);
+    for (const model of data.models.filter(model => model.mode === mode)) {
+      const isDefault = model.id === data.default;
+      options.append(new Option(modelName(model), model.id, isDefault, isDefault));
+
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      Object.assign(checkbox, {type: "checkbox", value: model.id, checked: comparisonIds.has(model.id)});
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) comparisonIds.add(model.id);
+        else comparisonIds.delete(model.id);
+        renderComparison();
+      });
+      label.append(checkbox, mode === "central" ? name : model.privacy_label);
+      choices.append(label);
+    }
+    globalSelect.append(options);
+    byId("comparison-selectors").append(choices);
+  }
+}
+
+function encodeGroup(group, value) {
+  // Match src/data.py. The descriptor order must match the saved weights.
+  if (group.ramps) {
+    return group.ramps.map(([low, high]) => Math.max(0, Math.min(1, (value - low) / (high - low))) - .5);
+  }
+  return group.levels.map(level => Number(value === level) - .5);
+}
+
+function describeDetail(id, values) {
+  const details = {
+    age: "an age of " + values.age + " years",
+    gender: (values.gender === 1 ? "female" : "male") + " as the recorded gender",
+    bmi: "a height of " + values.height + " cm together with a weight of " + values.weight + " kg",
+    ap_hi: "an upper blood pressure reading of " + values.ap_hi,
+    ap_lo: "a lower blood pressure reading of " + values.ap_lo,
+    smoke: values.smoke ? "reporting smoking" : "reporting no smoking",
+    alco: values.alco ? "reporting alcohol use" : "reporting no alcohol use",
+    active: values.active ? "reporting physical activity" : "reporting no physical activity"
+  };
+  if (id in details) return details[id];
+  const name = id === "gluc" ? "blood sugar" : "cholesterol";
+  const category = data.inputs.find(field => field.id === id).options[values[id] - 1].toLowerCase();
+  return name + " marked “" + category + "”";
+}
+
+function effectDirection(value) {
+  if (Math.abs(value) < .0005) return "minimal";
+  return value < 0 ? "negative" : "positive";
+}
+
+function explainProfile(values, positive, probability, ranked) {
+  // Use the same three leading inputs and directions as the SHAP chart.
+  const byDirection = new Map();
+  for (const {id, value} of ranked.slice(0, 3)) {
+    const direction = effectDirection(value);
+    if (!byDirection.has(direction)) byDirection.set(direction, []);
+    byDirection.get(direction).push(describeDetail(id, values));
+  }
+  const effects = {
+    positive: " pointed toward study records with cardiovascular disease.",
+    negative: " pointed toward study records without cardiovascular disease.",
+    minimal: " made very little difference to this prediction."
+  };
+  const sentences = Array.from(byDirection, ([direction, details]) => {
+    const subject = listFormatter.format(details);
+    return subject.charAt(0).toUpperCase() + subject.slice(1) + effects[direction];
+  });
+  const group = positive ? "with cardiovascular disease." : "without cardiovascular disease.";
+  const overall = Math.abs(probability - data.threshold) < .07
+    ? "It was a close call. Taken together, the answers leaned toward study records "
+    : "Taken together, the answers were a closer match to study records ";
+  return [...sentences, overall + group].join(" ");
+}
+
+function calculate(values, model) {
+  const {weights} = model;
+  const {reference} = data;
+  const referenceLogit = reference.reduce((total, value, index) => total + value * weights[index], 0);
+  let columnIndex = 1; // Skip the intercept, which is already in referenceLogit.
+  const contributions = data.groups.map(group => {
+    let groupShap = 0;
+    for (const encoded of encodeGroup(group, values[group.id])) {
+      // Exact SHAP for these additive model terms is the weighted reference difference.
+      groupShap += (encoded - reference[columnIndex]) * weights[columnIndex];
+      columnIndex++;
+    }
+    return {id: group.id, value: groupShap};
+  });
+  const logit = referenceLogit + contributions.reduce((total, item) => total + item.value, 0);
+  const probability = 1 / (1 + Math.exp(-logit));
+  return {positive: probability >= data.threshold, probability, contributions};
+}
+
+function shapLabel(group) {
+  const labels = {ap_hi: "Upper blood pressure", ap_lo: "Lower blood pressure",
+    gluc: "Blood sugar", bmi: "Height and weight"};
+  return labels[group.id] ?? group.label;
+}
+
+function renderBars(container, ordered, directional) {
+  // Local bars share a centre line. Global bars share a scale across all models.
+  const maximum = directional ? Math.max(Number.EPSILON, ...ordered.map(item => Math.abs(item.value))) :
+    globalChartMax;
+  const rows = ordered.map(({label, value}) => {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "feature-name";
+    name.textContent = label;
+    const track = document.createElement("span");
+    track.className = "shap-track" + (directional ? " split" : "");
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("i");
+    const width = Math.abs(value) / maximum * (directional ? 50 : 100);
+    bar.className = directional ? (value < 0 ? "without" : "with") : "magnitude";
+    bar.style.width = width + "%";
+    bar.style.left = (directional ? 50 - (value < 0 ? width : 0) : 0) + "%";
+    track.append(bar);
+    row.append(name, track);
+    if (directional) {
+      const direction = document.createElement("span");
+      const effect = effectDirection(value);
+      direction.className = "direction-label " + effect;
+      direction.textContent = {minimal: "Near zero", negative: "← Without disease", positive: "With disease →"}[effect];
+      row.append(direction);
+    }
+    return row;
+  });
+  container.replaceChildren(...rows);
+}
+
+function renderTable(container, headers, rows) {
+  const heading = document.createElement("thead");
+  const headingRow = heading.insertRow();
+  for (const title of headers) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = title;
+    headingRow.append(cell);
+  }
+  const body = document.createElement("tbody");
+  for (const [name, ...cells] of rows) {
+    const row = body.insertRow();
+    const first = document.createElement("th");
+    first.scope = "row";
+    first.textContent = name;
+    row.append(first);
+    for (const value of cells) row.insertCell().append(value);
+  }
+  container.replaceChildren(heading, body);
+}
+
+function formatScore(value) {
+  return value === null ? "—" : value.toFixed(3);
+}
+
+function formatPercent(value) {
+  return (value * 100).toFixed(1) + "%";
+}
+
+function predictionLabel(positive) {
+  return positive ? "With recorded cardiovascular disease" : "Without recorded cardiovascular disease";
+}
+
+function renderBaselinePredictions() {
+  const cards = baselineModels.map(model => {
+    const {positive} = calculate(submittedProfile, model);
+    const card = document.createElement("article");
+    card.className = positive ? "outcome-box positive" : "outcome-box";
+
+    const heading = document.createElement("h3");
+    heading.textContent = modeNames[model.mode];
+    const outcome = document.createElement("p");
+    outcome.className = "outcome";
+    outcome.textContent = predictionLabel(positive);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.explain = model.id;
+    button.setAttribute("aria-controls", "prediction-details");
+    button.setAttribute("aria-label", "View explanation for " + modeNames[model.mode]);
+    button.textContent = "View explanation";
+    button.addEventListener("click", () => {
+      renderExplanation(model);
+      focusSection("explanation-heading");
+    });
+    card.append(heading, outcome, button);
+    return card;
+  });
+  byId("baseline-predictions").replaceChildren(...cards);
+  renderExplanation(baselineModels[0]);
+  resultHint.hidden = true;
+  predictionContent.hidden = false;
+}
+
+function renderExplanation(model) {
+  const {positive, probability, contributions} = calculate(submittedProfile, model);
+  const ranked = contributions.map((item, index) => ({...item, label: shapLabel(data.groups[index])}))
+    .sort((left, right) => Math.abs(right.value) - Math.abs(left.value));
+  for (const button of byId("baseline-predictions").querySelectorAll("[data-explain]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.explain === model.id));
+  }
+  byId("result-model").textContent = modelName(model);
+  byId("reason").textContent = explainProfile(submittedProfile, positive, probability, ranked);
+  renderBars(byId("local-shap"), ranked, true);
+  renderTable(byId("shap-values"), ["Input", "SHAP contribution"],
+    ranked.map(item => [item.label, (item.value > 0 ? "+" : "") + item.value.toFixed(4)]));
+}
+
+function focusSection(headingId) {
+  const heading = byId(headingId);
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({block: "start"});
+}
+
+function predict() {
+  clearPrediction();
+  const values = Object.fromEntries(data.inputs.map(field => [field.id, Number(byId(field.id).value)]));
+  values.bmi = values.weight / (values.height / 100) ** 2;
+  if (values.ap_hi <= values.ap_lo) {
+    error.textContent = "Check the pressure readings. The upper number should be higher than the lower number.";
+    error.hidden = false;
+    return;
+  }
+  if (values.bmi < data.bmi_range[0] || values.bmi > data.bmi_range[1]) {
+    error.textContent = "Check the height and weight. This combination is outside the range supported by the demo.";
+    error.hidden = false;
+    return;
+  }
+  submittedProfile = values;
+  renderBaselinePredictions();
+  focusSection("result-heading");
+}
+
+function renderComparison() {
+  const ready = Boolean(submittedProfile) && comparisonIds.size >= 2;
+  byId("comparison-start").hidden = Boolean(submittedProfile);
+  byId("comparison-results").hidden = !ready;
+  const status = byId("comparison-status");
+  if (!submittedProfile) {
+    status.textContent = "Submit a profile on Overview to see predictions here.";
+    return;
+  }
+  if (!ready) {
+    status.textContent = "Select at least two models to compare their predictions.";
+    return;
+  }
+  status.textContent = "Showing " + comparisonIds.size + " predictions for the same profile.";
+  const rows = data.models.filter(model => comparisonIds.has(model.id)).map(model => {
+    const {positive} = calculate(submittedProfile, model);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", "Explain " + modelName(model));
+    button.textContent = "Explain";
+    button.addEventListener("click", () => {
+      renderExplanation(model);
+      location.hash = "prediction-details";
+    });
+    return [modelName(model), predictionLabel(positive), button];
+  });
+  renderTable(byId("comparison-table"), ["Model", "Prediction", "Why?"], rows);
+}
+
+function renderPerformance() {
+  const mode = byId("model-family").value;
+  const shown = data.models.filter(model => mode === "all" || model.mode === mode);
+  const headers = ["Model", "ROC-AUC", "Accuracy", "Precision", "Recall", "F1", "Brier"];
+  const rows = shown.map(model => {
+    const metrics = ["auc", "accuracy", "precision", "recall", "f1", "brier"]
+      .map(key => formatScore(model.metrics[key]));
+    return [modelName(model), ...metrics];
+  });
+  renderTable(byId("test-table"), headers, rows);
+}
+
+function renderStudyChart(figure, groups, series, {format, percentage = false, baseline = null, groupOrder = privacySettings}) {
+  const legend = document.createElement("ul");
+  legend.className = "study-legend";
+  for (const [key, label] of Object.entries(series)) {
+    const item = document.createElement("li");
+    item.className = "series-" + key;
+    item.textContent = label;
+    legend.append(item);
+  }
+  if (Number.isFinite(baseline)) {
+    const item = document.createElement("li");
+    item.className = "series-baseline";
+    item.textContent = "Centralized baseline · " + format(baseline);
+    legend.append(item);
+  }
+
+  const scale = document.createElement("div");
+  scale.className = "study-axis";
+  scale.setAttribute("aria-hidden", "true");
+  const ticks = percentage ? ["0%", "25%", "50%", "75%", "100%"] : ["0", "0.25", "0.50", "0.75", "1"];
+  for (const tick of ticks) {
+    const label = document.createElement("span");
+    label.textContent = tick;
+    scale.append(label);
+  }
+
+  const bars = document.createElement("ul");
+  bars.className = "study-bars";
+  bars.setAttribute("role", "list");
+  for (const groupName of groupOrder) {
+    const values = groups[groupName];
+    if (!values) continue;
+    const group = document.createElement("li");
+    const name = document.createElement("h3");
+    name.textContent = groupName;
+    const stack = document.createElement("div");
+    for (const [key, label] of Object.entries(series)) {
+      const value = values[key];
+      if (!Number.isFinite(value)) continue;
+      const barRow = document.createElement("div");
+      barRow.className = "study-bar-row series-" + key;
+      const track = document.createElement("span");
+      track.className = "study-bar-track";
+      track.setAttribute("aria-hidden", "true");
+      const bar = document.createElement("span");
+      bar.className = "study-bar-value";
+      bar.style.width = (value * 100) + "%";
+      track.append(bar);
+      if (Number.isFinite(baseline)) {
+        track.classList.add("has-baseline");
+        track.style.setProperty("--baseline-position", (baseline * 100) + "%");
+      }
+      const reading = document.createElement("span");
+      reading.className = "study-reading";
+      const seriesName = document.createElement("span");
+      seriesName.className = "sr-only";
+      seriesName.textContent = label + " ";
+      reading.append(seriesName, format(value));
+      barRow.append(track, reading);
+      stack.append(barRow);
+    }
+    group.append(name, stack);
+    bars.append(group);
+  }
+  figure.replaceChildren(legend, scale, bars);
+}
+
+function buildGraphChoices() {
+  const choices = data.models.map(model => {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = graphSelection.has(model.id);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) graphSelection.add(model.id);
+      else graphSelection.delete(model.id);
+      updateGraphSelection();
+    });
+    label.append(checkbox, modelName(model));
+    return label;
+  });
+  byId("graph-models").replaceChildren(...choices);
+  updateGraphSelection();
+}
+
+function updateGraphSelection() {
+  const count = graphSelection.size;
+  byId("graph-status").textContent = count < 2 ? "Choose at least two models." : count + " models selected.";
+  byId("graph-output").hidden = true;
+}
+
+function linePlotBounds(width, height) {
+  return {left: 49, right: width - 15, top: 13, bottom: height - 42};
+}
+
+function drawPredictionLines() {
+  const canvas = byId("profile-chart");
+  const {width, height} = canvas.getBoundingClientRect();
+  if (!graphLines.length || width === 0 || height === 0) return;
+  const ratio = window.devicePixelRatio || 1;
+  const drawWidth = Math.round(width * ratio);
+  const drawHeight = Math.round(height * ratio);
+  if (canvas.width !== drawWidth) canvas.width = drawWidth;
+  if (canvas.height !== drawHeight) canvas.height = drawHeight;
+  const context = canvas.getContext("2d");
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.clearRect(0, 0, width, height);
+
+  const {left, right, top, bottom} = linePlotBounds(width, height);
+  const last = graphLines[0].scores.length - 1;
+  const x = index => left + (index / Math.max(1, last)) * (right - left);
+  const y = score => bottom - score * (bottom - top);
+
+  context.font = "12px system-ui, sans-serif";
+  context.fillStyle = "#425851";
+  context.textBaseline = "middle";
+  context.textAlign = "right";
+  context.lineWidth = 1;
+  context.strokeStyle = "#dbe6e1";
+  for (let percentage = 0; percentage <= 100; percentage += 25) {
+    const height = y(percentage / 100);
+    context.beginPath();
+    context.moveTo(left, height);
+    context.lineTo(right, height);
+    context.stroke();
+    context.fillText(percentage + "%", left - 7, height);
+  }
+  context.textAlign = "center";
+  const tickCount = width < 450 ? 4 : 7;
+  const ticks = new Set(Array.from({length: tickCount}, (_, index) => Math.round(index * last / (tickCount - 1))));
+  for (const index of ticks) context.fillText(index + 1, x(index), bottom + 13);
+  context.fillText("Held-out profile", (left + right) / 2, bottom + 32);
+
+  context.strokeStyle = "#61736b";
+  context.setLineDash([3, 4]);
+  context.beginPath();
+  context.moveTo(x(graphProfile), top);
+  context.lineTo(x(graphProfile), bottom);
+  context.stroke();
+
+  for (const {scores, color, dash} of graphLines) {
+    context.strokeStyle = color;
+    context.lineWidth = 2.2;
+    context.lineJoin = "round";
+    context.setLineDash(dash);
+    context.beginPath();
+    scores.forEach((score, index) => {
+      if (index === 0) context.moveTo(x(index), y(score));
+      else context.lineTo(x(index), y(score));
+    });
+    context.stroke();
+
+    context.setLineDash([]);
+    context.beginPath();
+    context.arc(x(graphProfile), y(scores[graphProfile]), 3.5, 0, Math.PI * 2);
+    context.fillStyle = "#fff";
+    context.fill();
+    context.stroke();
+  }
+}
+
+function inspectGraphProfile(index) {
+  graphProfile = index;
+  const number = index + 1;
+  const label = "Profile " + number + " of " + graphLines[0].scores.length;
+  const control = byId("graph-profile-number");
+  control.value = number;
+  control.setAttribute("aria-valuetext", label);
+  byId("graph-profile-label").textContent = label;
+  for (const {scores, reading} of graphLines) {
+    reading.textContent = (100 * scores[index]).toFixed(2) + "%";
+  }
+  drawPredictionLines();
+}
+
+function renderPredictionGraph() {
+  if (graphSelection.size < 2) {
+    updateGraphSelection();
+    return false;
+  }
+  graphLines = data.models.map((model, index) => {
+    if (!graphSelection.has(model.id)) return null;
+    const color = graphColors[index];
+    const item = document.createElement("li");
+    item.style.setProperty("--line-color", color);
+    const label = document.createElement("span");
+    label.textContent = modelName(model);
+    const reading = document.createElement("strong");
+    item.append(label, reading);
+    const dash = index === 0 ? [] : index % 2 ? [7, 3] : [3, 3];
+    return {scores: graphScores[model.id], color, dash, item, reading};
+  }).filter(Boolean);
+
+  byId("graph-values").replaceChildren(...graphLines.map(line => line.item));
+  byId("graph-output").hidden = false;
+  const count = graphLines[0].scores.length;
+  byId("graph-profile-number").max = count;
+  inspectGraphProfile(Math.min(graphProfile, count - 1));
+  return true;
+}
+
+function setupPredictionGraph() {
+  if (!Object.keys(graphScores).length) return;
+  document.querySelectorAll("[data-graph-link]").forEach(link => { link.hidden = false; });
+  byId("graph-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (renderPredictionGraph()) focusSection("graph-result-heading");
+  });
+  byId("graph-profile-number").addEventListener("input", event => {
+    inspectGraphProfile(Number(event.target.value) - 1);
+  });
+  const canvas = byId("profile-chart");
+  const inspectPointer = event => {
+    const bounds = canvas.getBoundingClientRect();
+    const {left, right} = linePlotBounds(bounds.width, bounds.height);
+    const last = graphLines[0].scores.length - 1;
+    const index = Math.round((event.clientX - bounds.left - left) / (right - left) * last);
+    inspectGraphProfile(Math.max(0, Math.min(last, index)));
+  };
+  canvas.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse") inspectPointer(event);
+  });
+  canvas.addEventListener("pointerdown", inspectPointer);
+  new ResizeObserver(drawPredictionLines).observe(canvas);
+  const profileButton = byId("profile-graph-button");
+  profileButton.hidden = false;
+  profileButton.addEventListener("click", () => {
+    graphSelection.clear();
+    for (const model of comparisonIds) graphSelection.add(model);
+    buildGraphChoices();
+    renderPredictionGraph();
+    location.hash = "compare-graph";
+  });
+  buildGraphChoices();
+  graphProfile = Math.floor(Object.values(graphScores)[0].length / 2);
+  renderPredictionGraph();
+}
+
+function renderPerformanceChart() {
+  const metric = byId("performance-metric").value;
+  const {description} = performanceMetrics[metric];
+  const groups = {};
+  for (const model of data.models) {
+    if (model.mode === "central") continue;
+    (groups[model.privacy_label] ??= {})[model.mode] = model.metrics[metric];
+  }
+  const baseline = baselineModels.find(model => model.mode === "central")?.metrics[metric];
+  byId("performance-description").textContent = description;
+  renderStudyChart(byId("performance-chart"), groups, federatedSeries, {format: formatScore, baseline});
+  const noPrivacy = groups["No added privacy"];
+  const strongest = groups.Strongest;
+  // A drop in error is an improvement, while a drop in the other scores is a loss.
+  const direction = metric === "brier" ? -1 : 1;
+  const iidChange = direction * (strongest.iid - noPrivacy.iid);
+  const noniidChange = direction * (strongest.noniid - noPrivacy.noniid);
+  const describeChange = change => {
+    if (Math.abs(change) < .0005) return "performed about the same";
+    return change > 0 ? "performed better" : "performed worse";
+  };
+  const iidResult = describeChange(iidChange);
+  const noniidResult = describeChange(noniidChange);
+  let summary = "Compared with no added privacy, at the strongest setting ";
+  if (iidResult === noniidResult) {
+    summary += "both client groups " + iidResult + ".";
+    if (iidChange < 0 && noniidChange < 0 && Math.abs(iidChange - noniidChange) >= .0005) {
+      summary += noniidChange < iidChange
+        ? " The drop was larger when clients had different mixes of patients."
+        : " The drop was larger when clients had similar mixes of patients.";
+    }
+  } else {
+    summary += "clients with similar patient mixes " + iidResult +
+      " and clients with different patient mixes " + noniidResult + ".";
+  }
+  byId("performance-summary").textContent = summary;
+}
+
+function renderGlobal() {
+  const model = models.get(globalSelect.value);
+  const ranked = data.groups.map((group, index) => ({label: shapLabel(group), value: model.importance[index]}))
+    .sort((left, right) => right.value - left.value);
+  renderBars(byId("global-shap"), ranked, false);
+  renderTable(byId("global-values"), ["Input", "Mean absolute SHAP"],
+    ranked.map(item => [item.label, item.value.toFixed(4)]));
+}
+
+function renderStability() {
+  const comparison = byId("agreement-kind").value;
+  const metric = byId("stability-metric").value;
+  const comparisons = data.stability.filter(row => row.kind === comparison);
+  const acrossSplits = comparison === "IID vs Non-IID";
+  const groups = {};
+  for (const row of comparisons) {
+    // The right model supplies the privacy setting in all three comparison modes.
+    const model = models.get(row.right);
+    (groups[model.privacy_label] ??= {})[acrossSplits ? "paired" : model.mode] = row[metric];
+  }
+  const series = acrossSplits ? {paired: "IID vs Non-IID"} : federatedSeries;
+  renderStudyChart(byId("stability-chart"), groups, series, {format: formatPercent, percentage: true});
+
+  byId("stability-description").textContent = metric === "local_top3"
+    ? "Higher bars mean the explanations picked more of the same top three inputs for each profile."
+    : "Higher bars mean the explanations picked more of the same top three inputs across the test set.";
+  const context = {
+    "Repeat runs": "This compares explanations from training the same setup more than once.",
+    "Privacy vs no DP": "This compares each setup’s explanations with its explanations before adding privacy.",
+    "IID vs Non-IID": "This compares explanations from clients with similar and different patient mixes at the same privacy setting."
+  };
+  const reference = comparison === "Privacy vs no DP" ? "Light" : "No added privacy";
+  const strongest = groups.Strongest;
+  const changes = Object.keys(series).map(key => strongest[key] - groups[reference][key]);
+  let agreement;
+  if (changes.every(change => Math.abs(change) < .0005)) {
+    agreement = "The explanations agreed about as much";
+  } else if (changes.every(change => change < 0)) {
+    agreement = "The explanations had fewer top inputs in common";
+  } else if (changes.every(change => change > 0)) {
+    agreement = "The explanations had more top inputs in common";
+  }
+  const baselineLabel = reference === "Light" ? "light privacy" : "no added privacy";
+  const takeaway = agreement
+    ? agreement + " at the strongest privacy setting compared with " + baselineLabel + "."
+    : "Agreement between the top inputs changed differently for the two client groups.";
+  byId("stability-summary").textContent = context[comparison] + " " + takeaway;
+
+  const rows = comparisons.map(row => {
+    const left = modelName(models.get(row.left));
+    const right = modelName(models.get(row.right));
+    return [row.left === row.right ? left : left + " vs " + right,
+      formatPercent(row.top3), formatScore(row.spearman), formatPercent(row.local_top3)];
+  });
+  renderTable(byId("agreement-table"),
+    ["Comparison", "Global top feature match", "Full ranking agreement", "Per-profile top feature match"], rows);
+}
+
+function showPage() {
+  if (location.hash === "#main") {
+    byId("main").focus();
+    return;
+  }
+  const hash = location.hash;
+  const section = hash === "#about" ? "about" :
+    hash === "#compare-graph" && !byId("profile-graph-button").hidden ? "graph" :
+    ["#models", "#experiments", "#compare-predictions", "#study-charts", "#algorithm-comparison"].includes(hash) ? "models" : "overview";
+  for (const name of ["overview", "models", "graph", "about"]) byId(name).hidden = name !== section;
+  document.querySelectorAll("nav a").forEach(link => {
+    if (link.hash === (section === "graph" ? "#compare-graph" : "#" + section)) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (section === "models") {
+    renderComparison();
+    renderPerformanceChart();
+    renderPerformance();
+    renderGlobal();
+    renderStability();
+  }
+  if (hash === "#compare-predictions") focusSection("comparison-heading");
+  else if (section === "graph") {
+    focusSection("graph-heading");
+    drawPredictionLines();
+  }
+  else if (hash === "#study-charts") focusSection("performance-heading");
+  else if (hash === "#prediction-details" && submittedProfile) focusSection("explanation-heading");
+  else window.scrollTo(0, 0);
+}
+
+buildFields();
+buildModelMenus();
+setupPredictionGraph();
+for (const [key, {label}] of Object.entries(performanceMetrics)) {
+  byId("performance-metric").add(new Option(label, key));
+}
+form.addEventListener("submit", event => { event.preventDefault(); predict(); });
+form.addEventListener("input", () => clearPrediction("Select Show prediction to use the updated profile."));
+form.addEventListener("reset", () => clearPrediction());
+byId("compare-button").addEventListener("click", () => { location.hash = "compare-predictions"; });
+byId("model-family").addEventListener("change", renderPerformance);
+byId("performance-metric").addEventListener("change", renderPerformanceChart);
+globalSelect.addEventListener("change", renderGlobal);
+byId("agreement-kind").addEventListener("change", renderStability);
+byId("stability-metric").addEventListener("change", renderStability);
+document.querySelectorAll("[data-example]").forEach(button => button.addEventListener("click", () => {
+  const profile = data.presets[button.dataset.example];
+  data.inputs.forEach((field, index) => { byId(field.id).value = profile[index]; });
+  clearPrediction("Example loaded. Select Show prediction when ready.");
+}));
+window.addEventListener("hashchange", showPage);
+showPage();
+</script>
+</body>
+</html>

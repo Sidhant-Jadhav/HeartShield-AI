@@ -1,0 +1,93 @@
+{
+  "study": "results/study.json",
+  "models": [
+    {
+      "condition": "central",
+      "mode": "central",
+      "privacy_label": "No added privacy",
+      "model": "models/centralized/model.json",
+      "held_out_shap": "results/shap/held_out/central.csv.gz",
+      "study_fit_count": 1
+    },
+    {
+      "condition": "iid-off",
+      "mode": "iid",
+      "privacy_label": "No added privacy",
+      "model": "models/iid/iid-off.json",
+      "held_out_shap": "results/shap/held_out/iid-off.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "iid-0.05",
+      "mode": "iid",
+      "privacy_label": "Strongest",
+      "model": "models/iid/iid-0.05.json",
+      "held_out_shap": "results/shap/held_out/iid-0.05.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "iid-0.25",
+      "mode": "iid",
+      "privacy_label": "Strong",
+      "model": "models/iid/iid-0.25.json",
+      "held_out_shap": "results/shap/held_out/iid-0.25.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "iid-1",
+      "mode": "iid",
+      "privacy_label": "Moderate",
+      "model": "models/iid/iid-1.json",
+      "held_out_shap": "results/shap/held_out/iid-1.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "iid-4",
+      "mode": "iid",
+      "privacy_label": "Light",
+      "model": "models/iid/iid-4.json",
+      "held_out_shap": "results/shap/held_out/iid-4.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "noniid-off",
+      "mode": "noniid",
+      "privacy_label": "No added privacy",
+      "model": "models/noniid/noniid-off.json",
+      "held_out_shap": "results/shap/held_out/noniid-off.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "noniid-0.05",
+      "mode": "noniid",
+      "privacy_label": "Strongest",
+      "model": "models/noniid/noniid-0.05.json",
+      "held_out_shap": "results/shap/held_out/noniid-0.05.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "noniid-0.25",
+      "mode": "noniid",
+      "privacy_label": "Strong",
+      "model": "models/noniid/noniid-0.25.json",
+      "held_out_shap": "results/shap/held_out/noniid-0.25.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "noniid-1",
+      "mode": "noniid",
+      "privacy_label": "Moderate",
+      "model": "models/noniid/noniid-1.json",
+      "held_out_shap": "results/shap/held_out/noniid-1.csv.gz",
+      "study_fit_count": 5
+    },
+    {
+      "condition": "noniid-4",
+      "mode": "noniid",
+      "privacy_label": "Light",
+      "model": "models/noniid/noniid-4.json",
+      "held_out_shap": "results/shap/held_out/noniid-4.csv.gz",
+      "study_fit_count": 5
+    }
+  ]
+}

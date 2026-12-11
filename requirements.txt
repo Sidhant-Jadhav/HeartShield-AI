@@ -1,0 +1,3 @@
+# Install these dependencies to run the Python data and training scripts.
+# GitHub Pages serves the already-built dashboard.
+numpy==2.3.5

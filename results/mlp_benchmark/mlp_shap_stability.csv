@@ -1,0 +1,32 @@
+algorithm,comparison,left_mode,left_privacy,right_mode,right_privacy,global_top3,global_spearman,local_top3,local_comparison_coverage,pairs
+mlp,Repeat runs,iid,No added privacy,iid,No added privacy,1.0,1.0,1.0,1.0,10
+mlp,IID vs Non-IID,iid,No added privacy,noniid,No added privacy,1.0,0.9757575757575758,0.983984375,1.0,5
+mlp,Repeat runs,iid,Strongest,iid,Strongest,0.6222222222222222,0.6810774410774411,0.570970775462963,1.0,90
+mlp,Privacy vs no DP,iid,No added privacy,iid,Strongest,0.6222222222222222,0.6985858585858586,0.6387152777777777,1.0,15
+mlp,"Same partition, fresh noise",iid,Strongest,iid,Strongest,0.6,0.7082828282828282,0.5662760416666667,1.0,15
+mlp,IID vs Non-IID,iid,Strongest,noniid,Strongest,0.6888888888888888,0.6905050505050506,0.5695746527777777,1.0,15
+mlp,Repeat runs,iid,Strong,iid,Strong,0.7925925925925927,0.8851178451178451,0.7525390624999998,1.0,90
+mlp,Privacy vs no DP,iid,No added privacy,iid,Strong,0.6666666666666665,0.8311111111111112,0.7934461805555555,1.0,15
+mlp,"Same partition, fresh noise",iid,Strong,iid,Strong,0.7333333333333332,0.8690909090909091,0.752126736111111,1.0,15
+mlp,IID vs Non-IID,iid,Strong,noniid,Strong,0.7333333333333332,0.8707070707070707,0.7283420138888889,1.0,15
+mlp,Repeat runs,iid,Moderate,iid,Moderate,0.7703703703703705,0.9367003367003368,0.9065176504629631,1.0,90
+mlp,Privacy vs no DP,iid,No added privacy,iid,Moderate,0.7777777777777776,0.9361616161616162,0.9316840277777778,1.0,15
+mlp,"Same partition, fresh noise",iid,Moderate,iid,Moderate,0.7333333333333332,0.9426262626262627,0.9032552083333333,1.0,15
+mlp,IID vs Non-IID,iid,Moderate,noniid,Moderate,0.7999999999999999,0.9361616161616162,0.8939670138888888,1.0,15
+mlp,Repeat runs,iid,Light,iid,Light,1.0,0.9777777777777777,0.9803530092592595,1.0,90
+mlp,Privacy vs no DP,iid,No added privacy,iid,Light,1.0,0.9692929292929292,0.98671875,1.0,15
+mlp,"Same partition, fresh noise",iid,Light,iid,Light,1.0,0.9806060606060606,0.9815538194444443,1.0,15
+mlp,IID vs Non-IID,iid,Light,noniid,Light,0.9333333333333332,0.9676767676767677,0.9750434027777778,1.0,15
+mlp,Repeat runs,noniid,No added privacy,noniid,No added privacy,1.0,0.9842424242424241,0.9887369791666666,1.0,10
+mlp,Repeat runs,noniid,Strongest,noniid,Strongest,0.5481481481481483,0.6479461279461279,0.5496021412037037,1.0,90
+mlp,Privacy vs no DP,noniid,No added privacy,noniid,Strongest,0.5333333333333333,0.6937373737373738,0.6100694444444446,1.0,15
+mlp,"Same partition, fresh noise",noniid,Strongest,noniid,Strongest,0.5777777777777778,0.6420202020202019,0.5586805555555556,1.0,15
+mlp,Repeat runs,noniid,Strong,noniid,Strong,0.7370370370370372,0.84996632996633,0.7165870949074074,1.0,90
+mlp,Privacy vs no DP,noniid,No added privacy,noniid,Strong,0.6888888888888889,0.8553535353535353,0.7677951388888888,1.0,15
+mlp,"Same partition, fresh noise",noniid,Strong,noniid,Strong,0.8444444444444443,0.8674747474747476,0.714626736111111,1.0,15
+mlp,Repeat runs,noniid,Moderate,noniid,Moderate,0.7703703703703704,0.9329292929292928,0.8914930555555556,1.0,90
+mlp,Privacy vs no DP,noniid,No added privacy,noniid,Moderate,0.8222222222222221,0.9482828282828282,0.9224392361111112,1.0,15
+mlp,"Same partition, fresh noise",noniid,Moderate,noniid,Moderate,0.8666666666666665,0.9280808080808083,0.8939236111111111,1.0,15
+mlp,Repeat runs,noniid,Light,noniid,Light,0.8814814814814814,0.9508417508417508,0.9742259837962962,1.0,90
+mlp,Privacy vs no DP,noniid,No added privacy,noniid,Light,0.9333333333333332,0.9725252525252526,0.9822916666666667,1.0,15
+mlp,"Same partition, fresh noise",noniid,Light,noniid,Light,0.911111111111111,0.9547474747474748,0.9753472222222223,1.0,15

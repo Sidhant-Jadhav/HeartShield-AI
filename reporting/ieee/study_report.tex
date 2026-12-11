@@ -1,0 +1,267 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{url}
+\graphicspath{{figures/}}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{.72}
+\renewcommand{\dblfloatpagefraction}{.78}
+
+\title{HeartSheild AI: Federated Cardiovascular Disease Classification with Differential Privacy and SHAP}
+\author{\IEEEauthorblockN{HeartSheild AI Project Team}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study examines how client label distribution and record-level differential privacy affect cardiovascular disease classification and explanation stability. A public tabular dataset yielded 68,581 valid, unique records. We compared one pooled logistic regression fit and 50 federated fits across two client distributions and five privacy settings. Evaluation used a common held-out set of 13,717 records. The centralized model achieved 72.30\% accuracy. At $\varepsilon=1$, federated accuracy was 72.36\% for IID clients and 72.23\% for Non-IID clients, while repeated-fit SHAP top-three overlap per profile fell to 84.61\% and 83.01\%, respectively. At $\varepsilon=0.05$, accuracy declined to 65.70\% and 62.98\%. A separate four-classifier comparison selected logistic regression by mean validation accuracy. A browser dashboard illustrates predictions and SHAP explanations from the saved fits. The results show that explanation stability can decline even when held-out accuracy remains close to the centralized reference.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated learning, differential privacy, logistic regression, cardiovascular disease, SHAP, explanation stability.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Collaborative learning can combine model updates from clients that retain their training records. Client populations can differ, and a privacy mechanism can further change the direction and magnitude of the updates. Assessing only predictive accuracy may miss changes in how models explain individual predictions. HeartSheild AI studies these effects in a controlled, five-client simulation using the recorded cardiovascular disease label of a public dataset \cite{data}.
+
+The study asks how pooled and federated fits compare, what accuracy is lost as privacy strengthens, and whether the most influential inputs remain stable across fits. It uses a common test split and compares several privacy settings under two partition designs. A separate classifier benchmark checks the choice of logistic regression. The main benchmark and the secondary selection experiment retain separate result files.
+
+\section{Dataset and Experimental Design}
+\subsection{Preprocessing and splits}
+The supplied CSV contains 70,000 records. Fixed validity checks removed 1,395 records, and exact deduplication of the measurements and label removed another 24. The remaining records were stratified by target label in a 70/10/20 split (Table~\ref{tab:data}). The identifier is retained in the traceable data exports and excluded from model features.
+
+Age is converted from days to years. Body mass index (BMI) is derived from height and weight. Fixed, bounded ramps encode age, BMI, and blood-pressure measurements. The categorical and binary variables use indicator columns. Fixed encodings permit piecewise effects in the additive model and give the Python and browser implementations a shared feature order. Fig.~\ref{fig:workflow} shows the data flow.
+
+\begin{table}[!t]
+\caption{Dataset partitions after cleaning}
+\label{tab:data}
+\centering
+\begin{tabular}{lrl}
+\hline
+Partition & Records & Use \\
+\hline
+Training & 48,006 & Pooled fit or five client datasets \\
+Validation & 6,858 & Monitoring and SHAP reference \\
+Held-out test & 13,717 & Shared performance evaluation \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.97\textwidth]{workflow.pdf}
+\caption{Data flow from the supplied CSV to the fixed study splits. The validation set supplies the SHAP reference and supports the separate algorithm selection experiment.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Client distributions and repetitions}
+Each federated split assigns all training rows to five disjoint, nearly equal-size clients. The IID design allocates both labels in similar proportions. The Non-IID design varies positive-label prevalence while keeping client sizes nearly equal. At partition seed 11, the Non-IID clients range from 14.48\% to 84.47\% positive labels (Fig.~\ref{fig:clients}). This isolates a controlled label shift, one form of heterogeneity that can occur across sites.
+
+The two designs use the same five partition seeds. Within a design and seed, the same client allocation is reused for the no-added-privacy and private fits. The benchmark comprises one centralized reference and five fits per combination of the two client designs and five privacy settings. Private fits draw fresh Gaussian noise.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{client_profiles.pdf}
+\caption{Positive-label share by simulated client at partition seed 11. The record counts differ by at most one across clients.}
+\label{fig:clients}
+\end{figure}
+
+\section{Training and Privacy Mechanism}
+\subsection{Predictor and FedAvg}
+For an encoded row $x$, the model forms the logit $f(x)=b+w^\top x$ and outputs $\sigma(f(x))=1/(1+\exp(-f(x)))$. The decision cutoff is 0.50. L2 regularization of strength 0.003 applies to the coefficients, with the intercept excluded from the penalty. The centralized reference runs the same update schedule on pooled records.
+
+Federated Averaging (FedAvg) broadcasts weights, runs local training, and aggregates returned parameter vectors \cite{fedavg}. With client size $n_k$ and local parameter vector $w^{(k)}_{t+1}$, the server computes
+\begin{equation}
+w_{t+1}=\frac{\sum_{k=1}^{5} n_k\,w^{(k)}_{t+1}}
+               {\sum_{k=1}^{5} n_k}.
+\label{eq:fedavg}
+\end{equation}
+All clients participate in each of 36 rounds and perform three full-batch gradient updates per round, at learning rate 1.5. A shared schedule controls for changes in training effort. Training records stay in simulated client objects and the server consumes their returned weights (Fig.~\ref{fig:fedavg}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{federated_round.pdf}
+\caption{One round of FedAvg. The private variant perturbs each client mean clipped gradient before returning its updated weights.}
+\label{fig:fedavg}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{test_metrics.pdf}
+\caption{Mean test metrics by privacy setting. Each federated point averages five fits. The dashed line shows the centralized reference. Mod.\ denotes moderate privacy and Max.\ denotes the strongest setting.}
+\label{fig:metrics}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{discrimination_curves.pdf}
+\caption{Validation ROC-AUC at saved checkpoints and held-out ROC curves. Panel (a) shows federated condition means and the centralized fit. Panel (b) shows representative fits scored on the same test set.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Gaussian calibration and accounting}
+Private training clips each per-record gradient to L2 norm $C=3$. A record replacement within a fixed client changes the mean clipped gradient by at most $\Delta_k=2C/n_k$. The client adds zero-mean isotropic Gaussian noise to its mean gradient. With $T=36\cdot3=108$ local updates and total zCDP parameter $\rho$, the standard deviation per coordinate is
+\begin{equation}
+\sigma_k=\Delta_k\sqrt{\frac{T}{2\rho}}.
+\label{eq:noise}
+\end{equation}
+The Gaussian mechanism contributes $\Delta_k^2/(2\sigma_k^2)$ to zCDP for an update. Summing over local updates and converting to approximate DP yields $\varepsilon=\rho+2\sqrt{\rho\log(1/\delta)}$ \cite{zcdp}. The private settings use $\delta=10^{-6}$ and $\varepsilon$ values of 4, 1, 0.25, and 0.05, from light to strongest privacy. The no-added-privacy condition omits clipping and noise.
+
+The accounting assumes fixed preprocessing, client allocation, and client size, with one record replacement in a disjoint client. The target budget describes an individual private fit. Releasing outputs from several fits on the same confidential records requires accounting for their combined privacy loss. A deployment beyond the same-process simulation would also need authenticated transport, access controls, and governance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.87\textwidth]{confusion_matrices.pdf}
+\caption{Confusion matrices for three representative fits on 13,717 held-out records. Rows use the recorded label, and columns use the prediction at the 0.50 cutoff.}
+\label{fig:confusion}
+\end{figure*}
+
+\section{Metrics and Explainability}
+The same held-out records are used for all conditions. Accuracy, precision, recall, and F1 are computed at the common cutoff. ROC-AUC measures score ranking across cutoffs. The Brier score is the mean squared difference between the score and recorded binary label. Training progress is reported as validation ROC-AUC. The saved ROC curves and confusion matrices come from representative fits. The condition-level tables and privacy plots use means across repeated fits.
+
+SHAP attributes a model output to its input variables \cite{shap}. The dashboard computes exact interventional SHAP for its additive logistic logit. Using the validation mean $\mu$ as the reference, the contribution for encoded group $G$ is
+\begin{equation}
+\phi_G(x)=\sum_{j\in G} w_j(x_j-\mu_j),\qquad
+f(x)=f(\mu)+\sum_G \phi_G(x).
+\label{eq:shap}
+\end{equation}
+The BMI terms, for example, form one group even though the encoder uses several columns. Positive values increase the model logit. The browser summarizes the three largest contributions in everyday language and displays both signs. The benchmark checks additivity for each test record and reports global importance as mean absolute contribution.
+
+Stability is evaluated using the proportion of shared inputs in the two top-three sets, global Spearman rank agreement, and mean top-three overlap for the same 512 test profiles. Repeat-fit comparisons use all ten unordered pairs from five fits of a condition. Contrasts across budgets or client distributions pair fits by partition seed. Overlap measures agreement in input selection, while accuracy measures agreement with the recorded outcome.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{shap_values.pdf}
+\caption{Global mean absolute SHAP across test records and exact signed SHAP for the centralized borderline example. Positive signed values move the logit toward the recorded-disease label. BP denotes blood pressure.}
+\label{fig:shap}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{shap_stability.pdf}
+\caption{Top-three overlap across repeated fits, private versus no-added-privacy fits, and matched IID versus Non-IID fits. The first two panels show per-profile overlap. The third also reports overlap in global input ranks.}
+\label{fig:stability}
+\end{figure*}
+
+\section{Main Benchmark Results}
+\subsection{Prediction performance}
+Table~\ref{tab:results} compares the two federated distributions. Fig.~\ref{fig:metrics} shows them against the centralized reference (72.30\% accuracy and ROC-AUC 0.791) across six metrics. Without added privacy, accuracy differs from the centralized fit by less than 0.1 percentage points for each client design. At $\varepsilon=1$, both designs remain close to the reference. At $\varepsilon=0.05$, accuracy drops by approximately 6.6 percentage points for IID and 9.3 points for Non-IID relative to the no-added-privacy condition within the same client design. Mean ROC-AUC in the strongest Non-IID condition is 0.674. Its Brier score is 0.298, compared with 0.186 for the centralized reference.
+
+\begin{table}[!t]
+\caption{Held-out accuracy and per-profile SHAP overlap}
+\label{tab:results}
+\centering
+\begin{tabular}{lrrrr}
+\hline
+ & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{2}{c}{SHAP overlap (\%)} \\
+$\varepsilon$ & IID & Non-IID & IID & Non-IID \\
+\hline
+No added DP & 72.31 & 72.24 & 99.92 & 98.55 \\
+4 & 72.34 & 72.28 & 95.77 & 95.64 \\
+1 & 72.36 & 72.23 & 84.61 & 83.01 \\
+0.25 & 70.18 & 70.79 & 63.77 & 61.03 \\
+0.05 & 65.70 & 62.98 & 53.27 & 59.69 \\
+\hline
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:curves} relates validation ranking to the held-out receiver operating characteristic (ROC) of selected saved fits. Fig.~\ref{fig:confusion} gives label counts for three fits. ROC curves describe ranking over possible cutoffs. The confusion matrices show the error distribution at the dashboard's fixed cutoff.
+
+\subsection{SHAP behavior and stability}
+The central and IID moderate models assign the largest mean absolute contributions to systolic blood pressure and age (Fig.~\ref{fig:shap}). In the centralized example near the decision cutoff, cholesterol and age raise the logit and physical activity lowers it. These are model attributions relative to the chosen reference. A causal interpretation would require a separate study design.
+
+Fig.~\ref{fig:stability} shows how agreement changes on reruns, after enabling privacy, and between client designs. At moderate privacy, the repeated-fit top-three overlap falls to 84.61\% for IID and 83.01\% for Non-IID, compared with 99.92\% and 98.55\% without added privacy. In the strongest privacy condition, these overlaps fall to 53.27\% and 59.69\%, respectively. This supports reporting explanation stability alongside accuracy. The dashboard opens its global SHAP view on the IID moderate model to illustrate this trade-off.
+
+\section{Classifier Selection and Paired Predictions}
+The secondary benchmark compares logistic regression, a multilayer perceptron (MLP), histogram gradient boosting, and a histogram random forest on the same data partitions and target budgets. Logistic regression and the MLP use weight averaging, while the trees aggregate split statistics. The comparison contains 524 evaluated fits across the four classifiers, with three fresh noise draws per seed for each private condition. The main benchmark remains the source of the dashboard models and primary results.
+
+The selection rule gives equal weight to the ten federated settings and picks the highest mean validation accuracy. Logistic regression leads validation at 70.67\%, compared with 70.64\% for the MLP. The MLP leads on held-out test accuracy at 70.23\%, versus 70.19\% for logistic regression (Fig.~\ref{fig:selection}). Average test accuracy at the private settings is 69.67\% and 69.68\%, respectively. The small differences support following the validation rule and using the compact additive model with exact browser-side explanations. In the strongest Non-IID setting, the MLP achieves 59.42\% test accuracy and logistic regression reaches 62.22\%.
+
+\begin{table}[!t]
+\caption{Classifier selection averages across federated settings}
+\label{tab:classifier}
+\centering
+\begin{tabular}{lrrr}
+\hline
+Classifier & Validation (\%) & Test (\%) & SHAP (\%) \\
+\hline
+Logistic regression & 70.67 & 70.19 & 80.69 \\
+MLP & 70.64 & 70.23 & 83.31 \\
+Gradient boosting & 70.50 & 70.10 & 74.50 \\
+Random forest & 69.87 & 69.32 & 78.74 \\
+\hline
+\end{tabular}
+\end{table}
+
+The secondary benchmark also measures repeated-fit SHAP agreement on the same 512 test profiles (Table~\ref{tab:classifier}, final column). The MLP estimates grouped SHAP using paired forward and reverse feature permutations over validation reference samples. The additive logistic model and the tree ensembles use exact grouped attributions on their respective additive scores. The comparison uses ranked input groups because their contribution scales can differ.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{classifier_selection.pdf}
+\caption{Validation and held-out accuracy in the secondary benchmark, equally weighted across the ten federated settings. Validation accuracy determines the selected classifier.}
+\label{fig:selection}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{paired_predictions.pdf}
+\caption{Archived paired scores from one matched fit per algorithm and setting. The upper triangles show label agreement and score correlation, averaged equally across ten settings.}
+\label{fig:paired}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{profile_scores.pdf}
+\caption{Predicted scores for three saved models across 24 shared held-out profiles, ordered by the centralized score. Vertical gaps show score differences for the same record.}
+\label{fig:profiles}
+\end{figure*}
+
+Models with close accuracy can label different individual records. Fig.~\ref{fig:paired} reports a separate matched-fit analysis. The logistic and MLP fits agree on labels for 90.63\% of records on average across ten conditions, with mean score correlation 0.884. These figures characterize one matched seed-11 fit per model and condition.
+
+\section{Dashboard and Reproducibility}
+The dashboard performs local inference from the saved coefficients. It publishes the centralized, IID, and Non-IID logistic regression variants and computes grouped SHAP when a fictional profile is entered. Compare Models reports condition-level accuracy and explanation stability. Compare graph uses 24 common test profiles ordered by the centralized score (Fig.~\ref{fig:profiles}). At each horizontal position, the lines score the same held-out profile. The slider reports its percentages.
+
+\begin{table}[!t]
+\caption{Reproducible dashboard test cases}
+\label{tab:examples}
+\centering
+\begin{tabular}{lp{2.24in}}
+\hline
+Case & Expected result \\
+\hline
+Example A & Centralized score 16.16\%. The three baselines predict the label without recorded disease. \\
+Example B & Centralized score 95.23\%. The three baselines predict the label with recorded disease. \\
+Borderline & Centralized 55.38\% and IID moderate 47.65\%, on opposite sides of the cutoff. \\
+Profile 13 & Centralized 42.45\%, IID moderate 40.65\%, and Non-IID strongest 2.25\% on Compare graph. \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:examples} lists reference cases for the saved build. For Example A, the reference logit and ten grouped SHAP terms sum to approximately $-1.64654$, which maps to a score of 16.16\%. The saved evidence includes input checksums, partition files, training metrics, held-out SHAP exports, and benchmark tables. The LaTeX and figure sources reproduce this report from those files.
+
+\section{Limitations and Conclusion}
+The evaluation uses a single public dataset and a simulated label-prevalence shift. External validation would be needed to evaluate transfer, subgroup performance, calibration, and prospective outcomes. Privacy analysis assumes fixed partitions and a record-replacement unit. Fresh Gaussian draws can change private retraining results. SHAP values depend on the reference and describe fitted model behavior. The line chart illustrates predictions on 24 selected records. Performance claims come from the full test split.
+
+Moderate privacy maintained roughly the centralized model's accuracy while reducing agreement on the most influential inputs. At the strongest setting, accuracy and explanation stability declined, with a larger accuracy decline for the Non-IID design. These results justify presenting privacy, test performance, and explanation stability together.
+
+\begin{thebibliography}{9}
+\bibitem{data}
+S. Ulianova, \textquotedblleft Cardiovascular Disease dataset,\textquotedblright{} Kaggle. [Online]. Available:
+\url{https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset}
+
+\bibitem{fedavg}
+B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas,
+\textquotedblleft Communication-efficient learning of deep networks from decentralized data,\textquotedblright{}
+in \textit{Proc. 20th Int. Conf. Artificial Intelligence and Statistics}, 2017, pp. 1273--1282.
+
+\bibitem{zcdp}
+M. Bun and T. Steinke, \textquotedblleft Concentrated differential privacy: Simplifications, extensions, and lower bounds,\textquotedblright{}
+in \textit{Theory of Cryptography}, 2016, pp. 635--658, doi: 10.1007/978-3-662-53641-4\_24.
+
+\bibitem{shap}
+S. M. Lundberg and S.-I. Lee, \textquotedblleft A unified approach to interpreting model predictions,\textquotedblright{}
+in \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017.
+\end{thebibliography}
+
+\end{document}

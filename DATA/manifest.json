@@ -1,0 +1,557 @@
+{
+  "raw_audit": {
+    "raw": 70000,
+    "malformed": 0,
+    "invalid": 1395,
+    "duplicates": 24,
+    "clean": 68581,
+    "positive_rate": 0.4947288607631851,
+    "age_min": 29.56331279945243,
+    "age_max": 64.92265571526352,
+    "sha256": "bdeea79d8f231af1df97bddef9564f3d11f86f1932901d04cbedd7d346138c60"
+  },
+  "split_seed": 2026,
+  "partition_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "preprocessed_columns": [
+    "id",
+    "age_years",
+    "gender",
+    "height_cm",
+    "weight_kg",
+    "bmi",
+    "ap_hi_mmhg",
+    "ap_lo_mmhg",
+    "cholesterol",
+    "gluc",
+    "smoke",
+    "alco",
+    "active",
+    "cardio"
+  ],
+  "model_columns": [
+    "intercept",
+    "age_ramp_29_40",
+    "age_ramp_40_50",
+    "age_ramp_50_57",
+    "age_ramp_57_65",
+    "gender_is_2",
+    "bmi_ramp_15_20",
+    "bmi_ramp_20_25",
+    "bmi_ramp_25_30",
+    "bmi_ramp_30_40",
+    "bmi_ramp_40_55",
+    "ap_hi_ramp_90_110",
+    "ap_hi_ramp_110_120",
+    "ap_hi_ramp_120_130",
+    "ap_hi_ramp_130_140",
+    "ap_hi_ramp_140_160",
+    "ap_hi_ramp_160_200",
+    "ap_hi_ramp_200_250",
+    "ap_lo_ramp_45_65",
+    "ap_lo_ramp_65_75",
+    "ap_lo_ramp_75_85",
+    "ap_lo_ramp_85_95",
+    "ap_lo_ramp_95_110",
+    "ap_lo_ramp_110_150",
+    "cholesterol_is_2",
+    "cholesterol_is_3",
+    "gluc_is_2",
+    "gluc_is_3",
+    "smoke_is_1",
+    "alco_is_1",
+    "active_is_1"
+  ],
+  "id_column": "id",
+  "target_column": "cardio",
+  "files": {
+    "raw/cardio_train.csv": {
+      "rows": 70000,
+      "sha256": "bdeea79d8f231af1df97bddef9564f3d11f86f1932901d04cbedd7d346138c60",
+      "stage": "raw"
+    },
+    "preprocessed/cardio_preprocessed.csv": {
+      "rows": 68581,
+      "sha256": "9a6caa36c3021d2abdea1669b8a8c73db0aad2c3a88f222f00709625d20433b4",
+      "stage": "preprocessed"
+    },
+    "processed/cardio_features.csv": {
+      "rows": 68581,
+      "sha256": "71b60fd84111f9690db4f659a9add2876b4410bb1fa6f4c00921edf650203837",
+      "stage": "processed"
+    },
+    "partitions/train.csv": {
+      "rows": 48006,
+      "sha256": "7c1ed66b59ed77f468794f5de67128a9770e759a10d9f472740970c7e6976085",
+      "stage": "split",
+      "split": "train"
+    },
+    "partitions/validation.csv": {
+      "rows": 6858,
+      "sha256": "fecd3dbb8b9f858a6e2abd862ad4ab2018a714fa2062b78a3a5a514a5e4b454b",
+      "stage": "split",
+      "split": "validation"
+    },
+    "partitions/test.csv": {
+      "rows": 13717,
+      "sha256": "4d6b7ea2efbb0a264c574eeec932ff3cec14355c405253f78f61389c72f9bf3e",
+      "stage": "split",
+      "split": "test"
+    },
+    "partitions/iid/seed_11/client_1.csv": {
+      "rows": 9602,
+      "sha256": "5d894960b3962f30947ce1f45dd4723da99586965d9418550f14f845e367bd35",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 11,
+      "client": 1,
+      "positives": 4750
+    },
+    "partitions/iid/seed_11/client_2.csv": {
+      "rows": 9601,
+      "sha256": "6e8ec59d17f7c53a73292b1772d74ee5e2cf098d497c29426a2153f96bb4a48a",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 11,
+      "client": 2,
+      "positives": 4750
+    },
+    "partitions/iid/seed_11/client_3.csv": {
+      "rows": 9601,
+      "sha256": "ae58fd778bd917e159b8c71ea84b815abdaae8f097db2bf5901b0738a788af80",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 11,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/iid/seed_11/client_4.csv": {
+      "rows": 9601,
+      "sha256": "c37c9d0a36cbbf087a89ae13fa083ce516e8e6a85f3807fccbcff9ad65b20341",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 11,
+      "client": 4,
+      "positives": 4750
+    },
+    "partitions/iid/seed_11/client_5.csv": {
+      "rows": 9601,
+      "sha256": "7e8188370c51ec0d61fcb6cf9b14b91d7819abe3d27857f1b9cf8e706cce7878",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 11,
+      "client": 5,
+      "positives": 4750
+    },
+    "partitions/iid/seed_23/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "a06707f4834474167a6863c6a542c908edd73ff56376a060700250d76369ea5f",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 23,
+      "client": 1,
+      "positives": 4750
+    },
+    "partitions/iid/seed_23/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "c107ab79fea8884da7689fc9c3003b1ddbec93318a3ebdbc3f70d42cc5383081",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 23,
+      "client": 2,
+      "positives": 4750
+    },
+    "partitions/iid/seed_23/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "3f3a0c64078586de23b2f795aabe5d2c094e6685a93e2483a469e62b487ab5b3",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 23,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/iid/seed_23/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "e40062038285cb52a943043d3dc3452bfde68d7c04be0a513e84e28386ba5fd7",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 23,
+      "client": 4,
+      "positives": 4750
+    },
+    "partitions/iid/seed_23/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "ef6d71033af96bd0d4032f3dfd5830c3667f762b199c186566093b4733049623",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 23,
+      "client": 5,
+      "positives": 4750
+    },
+    "partitions/iid/seed_37/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "5ca71c4e466e302f70b1f06b00ef4b958895a98dfb20bb5a132bc969f17ed40e",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 37,
+      "client": 1,
+      "positives": 4750
+    },
+    "partitions/iid/seed_37/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "94c03f4221d4ea54e797ecbcf77a1f8f825e863384659688ab8e58748de67705",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 37,
+      "client": 2,
+      "positives": 4750
+    },
+    "partitions/iid/seed_37/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "6e2c462c10eb8917a5bda1f6dc2801e7b461dac092f4abdb0e30e9d4eed52f21",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 37,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/iid/seed_37/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "9ba65cb9c508fe86189564d11daa51ad9237123fbc5a22f058226befe5ae0e7f",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 37,
+      "client": 4,
+      "positives": 4750
+    },
+    "partitions/iid/seed_37/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "21617568bd4c00c716a5bfb91b73e46e1dd9eea5b0e71943256b431af0de1bae",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 37,
+      "client": 5,
+      "positives": 4750
+    },
+    "partitions/iid/seed_53/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "4d7d07d38b7f23ab1215bb3d12808afc07657e37b283c83871e6497123891654",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 53,
+      "client": 1,
+      "positives": 4750
+    },
+    "partitions/iid/seed_53/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "5bbd39cdde3f4d26b6859202c910453ba9b235bb2c2242c8d29c13de22ecac07",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 53,
+      "client": 2,
+      "positives": 4750
+    },
+    "partitions/iid/seed_53/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "bfad4737d54f590aa887055a27f2d91145a7de64f6c59fd310499ad529466541",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 53,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/iid/seed_53/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "249bfa370ec0ed069c541e5d81ecf9a10d1bcc70dfacb177aae7fc9471183d05",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 53,
+      "client": 4,
+      "positives": 4750
+    },
+    "partitions/iid/seed_53/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "e15f12f4aae14b137a4c6db43c01fc37b0a08c4ad41f67c24cb8d45a8981fa07",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 53,
+      "client": 5,
+      "positives": 4750
+    },
+    "partitions/iid/seed_71/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "e633614d7b1bf789538db57df59c49d08dc07174d6607f22e3d2336484302a69",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 71,
+      "client": 1,
+      "positives": 4750
+    },
+    "partitions/iid/seed_71/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "c445a03ec23183bda524c502d33d25b58ea0d665f1c4a173c965e3fd94b3d587",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 71,
+      "client": 2,
+      "positives": 4750
+    },
+    "partitions/iid/seed_71/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "74a31c1e420136292ef61455daaed09f19a034065c8317398e362ad9e49e9e98",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 71,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/iid/seed_71/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "f9c2311aa11c2e1d4bc7d811d568d06a9204fcb443435745d5473dd011bf1a88",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 71,
+      "client": 4,
+      "positives": 4750
+    },
+    "partitions/iid/seed_71/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "c3a24f6abd665d0de50204b0555b75e98997a2e68267ae8be60a8c716df13ca7",
+      "stage": "client",
+      "mode": "iid",
+      "seed": 71,
+      "client": 5,
+      "positives": 4750
+    },
+    "partitions/noniid/seed_11/client_1.csv": {
+      "rows": 9602,
+      "sha256": "08c9a7864fb4aa404a871bbe6c6d3eca7d3829e2c1a6b6103e62aff284f21b27",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 11,
+      "client": 1,
+      "positives": 1390
+    },
+    "partitions/noniid/seed_11/client_2.csv": {
+      "rows": 9601,
+      "sha256": "766c5b5b4a7d057df27d0c75cba07da5b1a9048de3d91595199f6be7bb9c7dde",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 11,
+      "client": 2,
+      "positives": 3070
+    },
+    "partitions/noniid/seed_11/client_3.csv": {
+      "rows": 9601,
+      "sha256": "33b89ebe3688e2bb100c4e3e4cc63139c807b869d316062fd42c409886847507",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 11,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/noniid/seed_11/client_4.csv": {
+      "rows": 9601,
+      "sha256": "e38602eb430e8d9dd83107f1e5820b6e51c71cef375d954705bbc15fabd35039",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 11,
+      "client": 4,
+      "positives": 6430
+    },
+    "partitions/noniid/seed_11/client_5.csv": {
+      "rows": 9601,
+      "sha256": "cab1fc2b9da4dc02d40dc55d279655eef8fec52300db07040551cf3a1d24bbc9",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 11,
+      "client": 5,
+      "positives": 8110
+    },
+    "partitions/noniid/seed_23/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "59c3e785abe249148292800310499df42c86053339884d7fe4d97db4b1c1a729",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 23,
+      "client": 1,
+      "positives": 1390
+    },
+    "partitions/noniid/seed_23/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "36cf6830c8a122e559b9939e7085499139b02014646484d14d353e85023a8325",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 23,
+      "client": 2,
+      "positives": 3070
+    },
+    "partitions/noniid/seed_23/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "e3d17feddffe3abd323242824af37ad8c42d4b4b016c3cd50b953f4cb9115b6f",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 23,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/noniid/seed_23/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "1a52e5c7c32e54719dfecdf5b25878ae6f4562a3a4f005d3fd69cc5f22a83958",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 23,
+      "client": 4,
+      "positives": 6430
+    },
+    "partitions/noniid/seed_23/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "493ee275a7a66daae764313419221d3087f996a080a432e89682594c55a4a6fb",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 23,
+      "client": 5,
+      "positives": 8110
+    },
+    "partitions/noniid/seed_37/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "663b06fd83b11468332b3e310dc14e28be0019dacdd6892145cba2a14239009b",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 37,
+      "client": 1,
+      "positives": 1390
+    },
+    "partitions/noniid/seed_37/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "a3ff2480430cec649ee2f814ad8f90ce5ce390e96908849185104ec10b6138f6",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 37,
+      "client": 2,
+      "positives": 3070
+    },
+    "partitions/noniid/seed_37/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "01d7b8188378b13edfe04b536e1a42d564ec6cbdcb4cf76f844c52ca3ade0a57",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 37,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/noniid/seed_37/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "5ec0bae5c601d43f6add30569301250069582436a59f0c55172d972cbbd510f1",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 37,
+      "client": 4,
+      "positives": 6430
+    },
+    "partitions/noniid/seed_37/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "e745339cf86b903ee75df314a3b2968e169b9e3b7f22042e350895e23de0d1bf",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 37,
+      "client": 5,
+      "positives": 8110
+    },
+    "partitions/noniid/seed_53/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "6d01ed84ffada2e0b1e6f5a3be1c9e688faec55cc9b79cfe2aff9eb4d015c1c7",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 53,
+      "client": 1,
+      "positives": 1390
+    },
+    "partitions/noniid/seed_53/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "c0291cc9ab70e516e76746f2e20a94b85f539358c7fc4bcaa6d5f63ebc07650c",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 53,
+      "client": 2,
+      "positives": 3070
+    },
+    "partitions/noniid/seed_53/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "c777b5f21704e544d3c0735d96a319b822f392bf04a8ce598c0ab4e3d0f27862",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 53,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/noniid/seed_53/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "1c9d52f09c2c46e99ec0ac2b6ae4691c4cd565af6afb58263b8913cec1f006d3",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 53,
+      "client": 4,
+      "positives": 6430
+    },
+    "partitions/noniid/seed_53/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "5de181e229d0acaa3bf1d9dd8064b589cdc31013628ecbbb1b476e3dbfd638b2",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 53,
+      "client": 5,
+      "positives": 8110
+    },
+    "partitions/noniid/seed_71/client_1.csv.gz": {
+      "rows": 9602,
+      "sha256": "926f77015764774363bdcda15f45434618f966de8845eb19a0198c76324559ef",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 71,
+      "client": 1,
+      "positives": 1390
+    },
+    "partitions/noniid/seed_71/client_2.csv.gz": {
+      "rows": 9601,
+      "sha256": "8276008b288e98ff8edf23c101eb9a5f1eff356a63f5488f7464346b4a2d55a4",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 71,
+      "client": 2,
+      "positives": 3070
+    },
+    "partitions/noniid/seed_71/client_3.csv.gz": {
+      "rows": 9601,
+      "sha256": "e5d54db02923d894643c209f963531927eaead8a5bc693ba8350dacbe64a5fe4",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 71,
+      "client": 3,
+      "positives": 4750
+    },
+    "partitions/noniid/seed_71/client_4.csv.gz": {
+      "rows": 9601,
+      "sha256": "c9e631538298a41a75c49e9b2e12c000e6abf94eb2820d46a741593e39d2fffc",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 71,
+      "client": 4,
+      "positives": 6430
+    },
+    "partitions/noniid/seed_71/client_5.csv.gz": {
+      "rows": 9601,
+      "sha256": "cd9b30dd5e1236f5721fc9792d5dbd9446a97aaf38832aafd5c6072bcb454e0c",
+      "stage": "client",
+      "mode": "noniid",
+      "seed": 71,
+      "client": 5,
+      "positives": 8110
+    }
+  }
+}
