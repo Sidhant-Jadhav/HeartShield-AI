@@ -2,7 +2,7 @@
 
 HeartSheild AI is an educational cardiovascular disease classification project. It studies how splitting training records across five simulated healthcare clients and adding differential privacy affect prediction accuracy and the consistency of SHAP explanations. The dashboard uses saved **logistic regression** models trained under centralized, federated IID, and federated Non-IID conditions. Its predictions refer to the labels in the study dataset.
 
-## Try the dashboard
+## Try the dashboard https://heart-shield-ai-sepia.vercel.app/
 
 Download or clone the repository and open `Dashboard.html` in a browser. The offline build embeds the models and runs locally. The GitHub Pages entry point is `docs/index.html`.
 
